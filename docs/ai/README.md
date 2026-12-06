@@ -62,7 +62,7 @@ Use [`.github/pull_request_template.md`](../../.github/pull_request_template.md)
 - what you did not verify,
 - the data or migration impact.
 
-`security-policy` fails the pull request when a required section is missing or a protected path is touched without `risk:high`.
+`security-policy` fails the pull request when a required section is missing or a protected path is touched without `risk:high`. A Dependabot pull request is exempt from the human prose sections, because its body is generated; it is still `risk:high` and a human still reviews and merges it.
 
 ## The loop
 

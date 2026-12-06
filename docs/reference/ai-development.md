@@ -108,6 +108,8 @@ Every loop PR must include:
 - A note if a human must test on a real iPhone.
 - Confirmation that no protected path, token, secret, or personal data was touched.
 
+A Dependabot pull request is the one exception to the prose sections: its body is generated from release notes and the commit list, so `security-policy` waives the six headings for the `dependabot[bot]` author only. The `risk:high` requirement, the protected-path check, and human review are unchanged, and any other bot must supply the full evidence.
+
 ## Evaluation
 
 A loop PR is eligible to merge only when:

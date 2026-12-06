@@ -74,10 +74,11 @@ jobs:
           go install github.com/google/osv-scanner/v2/cmd/osv-scanner@v2.3.0
           echo "$(go env GOPATH)/bin" >> "$GITHUB_PATH"
       - name: Scan the lockfile for known vulnerabilities
-        # Fail closed on every finding, then let only an unexpired, approved
-        # waiver in security/waivers/ cover a specific advisory ID. The scan
-        # itself is never narrowed: an expired or revoked waiver turns this
-        # red again, and security-policy separately validates that record.
+        # Follows the documented severity rule (D-040): a withdrawn advisory is
+        # ignored, high and critical findings fail unless an unexpired, approved
+        # waiver in security/waivers/ names them, and moderate and low findings
+        # are printed without blocking. The scan is never narrowed by ecosystem
+        # or by dev/prod.
         run: npm run security:osv
       - run: npm run security:sbom
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2

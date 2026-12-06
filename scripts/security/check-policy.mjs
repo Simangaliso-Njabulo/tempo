@@ -2,6 +2,8 @@ import { execFileSync } from 'node:child_process';
 import { readdir, readFile } from 'node:fs/promises';
 import path from 'node:path';
 
+import { checkPullRequestEvidence } from './pr-evidence.mjs';
+
 const root = process.cwd();
 const errors = [];
 const fail = (message) => errors.push(message);
@@ -132,40 +134,40 @@ await checkExpiringDir('security/waivers', 'waiver');
 await checkExpiringDir('security/attestations', 'attestation');
 
 if (process.env.GITHUB_EVENT_NAME === 'pull_request' && process.env.GITHUB_EVENT_PATH) {
-  const event = JSON.parse(await readFile(process.env.GITHUB_EVENT_PATH, 'utf8'));
-  const labels = new Set((event.pull_request?.labels ?? []).map((label) => label.name));
-  const body = event.pull_request?.body ?? '';
-  for (const heading of [
-    '## Issue',
-    '## Risk',
-    '## Decision IDs and references',
-    '## Verification',
-    '## Not verified',
-    '## Data or migration impact',
-  ]) {
-    if (!body.includes(heading)) fail(`the PR body is missing ${heading}.`);
-  }
-  const base = event.pull_request.base.ref;
+  let event;
   try {
-    execFileSync('git', ['fetch', 'origin', base, '--depth=1'], { stdio: 'ignore' });
+    event = JSON.parse(await readFile(process.env.GITHUB_EVENT_PATH, 'utf8'));
   } catch {
-    // The ref may already be present from the checkout; the diff below decides.
+    fail('the pull-request event payload is missing or not valid JSON.');
+    event = null;
   }
-  let changed = [];
-  try {
-    changed = execFileSync('git', ['diff', '--name-only', `origin/${base}...HEAD`], {
-      encoding: 'utf8',
-    })
-      .split('\n')
-      .filter(Boolean);
-  } catch {
-    fail(`could not diff against origin/${base}; fetch the base branch before running.`);
-  }
-  const protectedFiles = changed.filter((file) =>
-    policy.protectedPaths.some((pattern) => new RegExp(pattern).test(file)),
-  );
-  if (protectedFiles.length > 0 && !labels.has('risk:high')) {
-    fail(`protected paths need risk:high: ${protectedFiles.join(', ')}`);
+  if (event) {
+    const labels = (event.pull_request?.labels ?? []).map((label) => label.name);
+    const base = event.pull_request.base.ref;
+    try {
+      execFileSync('git', ['fetch', 'origin', base, '--depth=1'], { stdio: 'ignore' });
+    } catch {
+      // The ref may already be present from the checkout; the diff below decides.
+    }
+    let changed = [];
+    try {
+      changed = execFileSync('git', ['diff', '--name-only', `origin/${base}...HEAD`], {
+        encoding: 'utf8',
+      })
+        .split('\n')
+        .filter(Boolean);
+    } catch {
+      fail(`could not diff against origin/${base}; fetch the base branch before running.`);
+    }
+    for (const error of checkPullRequestEvidence({
+      author: event.pull_request?.user?.login ?? '',
+      body: event.pull_request?.body ?? '',
+      labels,
+      changedPaths: changed,
+      protectedPaths: policy.protectedPaths,
+    })) {
+      fail(error);
+    }
   }
 }
 

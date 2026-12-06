@@ -2,15 +2,18 @@ import { execFileSync } from 'node:child_process';
 import { readdir, readFile } from 'node:fs/promises';
 import path from 'node:path';
 
-// Runs OSV-Scanner over the lockfile and fails closed on every finding that is
-// not covered by an unexpired, approved waiver in security/waivers/.
+// Runs OSV-Scanner over the lockfile and applies the documented severity rule:
+// a withdrawn advisory is ignored, high and critical findings fail unless an
+// unexpired, approved waiver in security/waivers/ names them, and moderate and
+// low findings are reported without blocking. An unreadable severity fails
+// closed.
 //
 // Why this exists: `osv-scanner scan --format json` exits 1 on ANY finding,
-// while docs/security/verification.md says the control is "Block or waiver"
-// and docs/security/README.md says only high and critical findings block
-// merge outright. This script keeps the strict scan and adds the second half:
-// a finding may pass only if a dated, owned, expiring waiver names it, and an
-// expired, revoked, or malformed waiver stops covering it immediately.
+// while docs/security/README.md and AGENTS.md say only high and critical
+// findings block merge. This script keeps the full scan and adds the missing
+// rules: a high or critical finding may pass only if a dated, owned, expiring
+// waiver names it, and an expired, revoked, or malformed waiver stops covering
+// it immediately. See D-040 in docs/design/decisions.md.
 //
 // Usage:
 //   node scripts/security/check-osv.mjs                # runs osv-scanner
@@ -62,6 +65,10 @@ function collectFindings(report) {
           id: vulnerability.id,
           aliases: Array.isArray(vulnerability.aliases) ? vulnerability.aliases : [],
           summary: typeof vulnerability.summary === 'string' ? vulnerability.summary : '',
+          // A withdrawn advisory is not a finding. osv-scanner usually drops
+          // them, but a captured report (`--input`) or an older scanner can
+          // still carry the record, so the gate ignores it by name.
+          withdrawn: typeof vulnerability.withdrawn === 'string' ? vulnerability.withdrawn : '',
           advisorySeverity:
             (vulnerability.database_specific && vulnerability.database_specific.severity) || '',
           maxSeverity: entry.groups?.[0]?.max_severity ?? '',
@@ -76,14 +83,42 @@ function collectFindings(report) {
   return findings;
 }
 
+// The documented control (docs/security/README.md, AGENTS.md) is that only
+// high and critical findings block merge; low findings are never waived.
+// Moderate and low findings are still printed on every run, so they stay
+// visible instead of disappearing. An advisory whose severity cannot be read
+// is treated as blocking: the gate fails closed.
+const SEVERITIES = new Map([
+  ['critical', 'critical'],
+  ['high', 'high'],
+  ['moderate', 'moderate'],
+  ['medium', 'moderate'],
+  ['low', 'low'],
+]);
+
+function severityOf(finding) {
+  const named = SEVERITIES.get(String(finding.advisorySeverity).trim().toLowerCase());
+  if (named) return named;
+  const score = Number.parseFloat(String(finding.maxSeverity));
+  if (Number.isFinite(score)) {
+    if (score >= 9) return 'critical';
+    if (score >= 7) return 'high';
+    if (score >= 4) return 'moderate';
+    if (score > 0) return 'low';
+  }
+  return 'unknown';
+}
+
 async function loadWaivers() {
   const files = await readdir(waiverDir).catch(() => []);
   const waivers = [];
   for (const file of files.filter((item) => item.endsWith('.json')).sort()) {
-    const record = await readFile(path.join(waiverDir, file), 'utf8').then(
-      (text) => JSON.parse(text),
-      () => null,
-    );
+    let record;
+    try {
+      record = JSON.parse(await readFile(path.join(waiverDir, file), 'utf8'));
+    } catch {
+      record = null;
+    }
     if (!record) {
       fail(`security/waivers/${file} is not valid JSON, so it covers nothing.`);
       continue;
@@ -132,22 +167,45 @@ const findings = report ? collectFindings(report) : [];
 const waivers = await loadWaivers();
 
 const covered = [];
-const uncovered = [];
+const informational = [];
+const ignored = [];
+const blocking = [];
 for (const finding of findings) {
+  if (finding.withdrawn) {
+    ignored.push(finding);
+    continue;
+  }
+  const severity = severityOf(finding);
+  if (severity === 'moderate' || severity === 'low') {
+    informational.push({ finding, severity });
+    continue;
+  }
   const waiver = waivers.find((candidate) => waiverCovers(candidate, finding));
-  if (waiver) covered.push({ finding, waiver });
-  else uncovered.push(finding);
+  if (waiver) covered.push({ finding, waiver, severity });
+  else blocking.push({ finding, severity });
 }
 
-for (const { finding, waiver } of covered) {
+for (const finding of ignored) {
   console.log(
-    `security-osv: ${finding.id} in ${finding.name}@${finding.version} covered by ${waiver.file} until ${waiver.record.expires}.`,
+    `security-osv: ${finding.id} in ${finding.name}@${finding.version} is withdrawn (${finding.withdrawn}); ignored.`,
   );
 }
-for (const finding of uncovered) {
+for (const { finding, severity } of informational) {
+  const scope = finding.groups ? ` (${finding.groups} dependencies)` : '';
+  console.log(
+    `security-osv: ${finding.id} in ${finding.name}@${finding.version}${scope} is ${severity}; reported, not blocking. ` +
+      `https://osv.dev/vulnerability/${finding.id}`,
+  );
+}
+for (const { finding, waiver, severity } of covered) {
+  console.log(
+    `security-osv: ${severity} ${finding.id} in ${finding.name}@${finding.version} covered by ${waiver.file} until ${waiver.record.expires}.`,
+  );
+}
+for (const { finding, severity } of blocking) {
   const scope = finding.groups ? ` (${finding.groups} dependencies)` : '';
   fail(
-    `${finding.id} in ${finding.name}@${finding.version}${scope} has no unexpired approved waiver. ` +
+    `${severity} ${finding.id} in ${finding.name}@${finding.version}${scope} has no unexpired approved waiver. ` +
       `https://osv.dev/vulnerability/${finding.id}`,
   );
 }
@@ -159,5 +217,6 @@ if (errors.length > 0) {
 console.log(
   findings.length === 0
     ? 'security-osv: no known vulnerabilities in package-lock.json.'
-    : `security-osv: ${findings.length} known vulnerabilit${findings.length === 1 ? 'y' : 'ies'}, all covered by an unexpired approved waiver.`,
+    : `security-osv: ${findings.length} known vulnerabilit${findings.length === 1 ? 'y' : 'ies'}; ` +
+        `${ignored.length} withdrawn, ${informational.length} moderate/low reported, ${covered.length} waived by an unexpired approved waiver.`,
 );

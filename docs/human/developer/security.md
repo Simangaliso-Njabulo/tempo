@@ -55,6 +55,6 @@ flowchart LR
 
 Agents may never create, extend, or delete a waiver or attestation. Critical is never waivable; high ≤30 days, medium ≤90 days. An expired record fails `security-policy` and pauses the loop.
 
-`npm run security:osv` reads the same directory: a dependency finding stays red until an unexpired approved waiver names that advisory, and the waiver stops covering it the day it expires ([D-039](../../design/decisions.md)).
+`npm run security:osv` reads the same directory: a **high or critical** dependency finding stays red until an unexpired approved waiver names that advisory, and the waiver stops covering it the day it expires. Moderate and low findings are printed but do not block, and withdrawn advisories are ignored ([D-040](../../design/decisions.md)).
 
 Detail: [docs/security/README.md](../../security/README.md), [controls](../../security/controls.md), [threat model](../../security/threat-model.md).

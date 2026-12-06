@@ -25,6 +25,8 @@ A security claim needs evidence. The evidence is a command and its result, a tes
 | `security-secrets` | No secret in the diff or history | Gitleaks 8.30.1 binary + GitHub secret scanning | Yes |
 | `security-policy` | CSP, protected paths, risk label, waiver expiry, required sections, no third-party runtime origin | `node scripts/security/check-policy.mjs` | Yes |
 
+The evidence check has one exception: a `dependabot[bot]` pull request is exempt from the six prose headings, because the bot generates its body. The `risk:high` label and the protected-path rule still apply, and a human reviews and merges it. Any other bot must supply the full evidence. `src/test/security/pr-evidence.test.ts` pins both paths.
+
 `main` requires all of these. A red check is not merged. There is no "merge anyway" button for security checks except a recorded incident override by the maintainer, followed by a retrospective.
 
 ## Scheduled checks
@@ -36,7 +38,7 @@ A security claim needs evidence. The evidence is a command and its result, a tes
 | Secret scanning | Continuous, platform | A pushed secret is detected | Revoke, rotate, incident |
 | `drift-audit` | Daily | Branch protection, required checks, pins, scanning, waivers, attestations, Scorecard | Open `security:drift`, apply `loop:paused`, fail |
 | OpenSSF Scorecard | Weekly | Repository hardening signals | Review findings; not a vanity score |
-| OSV-Scanner | On PR and daily | Known vulnerabilities beyond npm audit | Every finding fails the gate unless an unexpired, approved waiver in `security/waivers/` names that advisory ID ([D-039](../design/decisions.md)) |
+| OSV-Scanner | On PR and daily | Known vulnerabilities beyond npm audit | Withdrawn advisories are ignored; a high or critical finding fails unless an unexpired, approved waiver in `security/waivers/` names that advisory ID; moderate and low findings are reported ([D-040](../design/decisions.md)) |
 | SBOM + provenance | Every release | Artifact contents and build origin | Block release |
 
 ## Local commands
@@ -95,12 +97,13 @@ The remaining API-dependent checks are the ones that must be: CodeQL upload, OSV
 
 ### A finding that has no available fix
 
-`npm run security:osv` runs `osv-scanner scan -L package-lock.json --format json` and then fails on **every** finding that is not named by an unexpired `status: approved` waiver in `security/waivers/` ([D-039](../design/decisions.md)).
+`npm run security:osv` runs `osv-scanner scan -L package-lock.json --format json` and ignores an advisory marked `withdrawn`. A **high or critical** finding fails unless an unexpired `status: approved` waiver in `security/waivers/` names it; **moderate and low** findings are printed on every run but do not block; an advisory whose severity cannot be read fails closed ([D-040](../design/decisions.md)).
 
-- The scan is never narrowed: no severity threshold, no dev-only exemption, no ignore file.
+- The scan is never narrowed by ecosystem or dev/prod; the severity boundary is the documented one (`AGENTS.md`, [README](README.md)).
 - An expired, revoked, or malformed waiver covers nothing, so a stale exception turns the gate red again.
 - `security-policy` independently validates each waiver's schema, severity, dates, approver, and 30/90-day limit, so the two checks cannot quietly disagree.
 - Without the `osv-scanner` binary on `PATH`, the script fails closed; the CI check remains the source of truth.
+- `src/test/security/check-osv.test.ts` pins the behavior: withdrawn, moderate, low, high, critical, unknown severity, and valid, expired, and malformed waivers.
 
 ## Artifact inspection
 
