@@ -16,6 +16,9 @@
 - Dependabot: npm daily, GitHub Actions weekly, grouped, always `risk:high`
 - Secret scanning: enabled, with push protection
 - Private vulnerability reporting: enabled
+- Dependabot alerts and security updates: enabled
+- Default workflow token: read-only; pull-request approval is not granted
+- Actions: restricted to selected creators (GitHub-owned, `ossf/scorecard-action@*`), full SHA pinning required
 - CodeQL: JavaScript/TypeScript, `security-extended`
 - Loop token: fine-grained, least privilege, stored in the loop user's environment
 
@@ -80,7 +83,7 @@ Run this before the first public deploy and after any change to the licence, the
 
 ## Settings drift
 
-`.github/workflows/drift-audit.yml` runs `scripts/ops/verify-security-settings.ps1` daily. A missing setting, an expired waiver, or a stale attestation opens a `security:drift` issue with `loop:paused` and fails the audit. The loop reads the open issue and refuses to run.
+`.github/workflows/drift-audit.yml` runs `scripts/ops/verify-security-settings.ps1` daily. A missing setting, an expired waiver, or a stale attestation opens a `security:drift` issue with `loop:paused` and fails the audit. Later failures comment on that same issue instead of opening another, so there is always exactly one open pause switch to work from. The loop reads the open issue and refuses to run.
 
 ## Rotating the loop token
 
