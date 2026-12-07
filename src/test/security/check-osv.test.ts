@@ -79,6 +79,7 @@ function waiver(expires: string, advisories = ['GHSA-high']) {
     control: 'SEC-08',
     owner: 'fixture',
     approver: 'fixture',
+    approvedAt: new Date(Date.now() - 86_400_000).toISOString(),
     evidence: ['fixture'],
   };
 }
@@ -162,6 +163,53 @@ describe('check-osv', () => {
 
     expect(result.status).toBe(1);
     expect(result.stderr).toContain('has no unexpired approved waiver');
+  });
+
+  it('does not let a waiver naming a different advisory cover a high finding', () => {
+    const result = run(report([{ id: 'GHSA-high', severity: 'HIGH' }]), {
+      'fixture.json': waiver(inSevenDays(), ['GHSA-other']),
+    });
+
+    expect(result.status).toBe(1);
+    expect(result.stderr).toContain('has no unexpired approved waiver');
+  });
+
+  it('does not let an empty advisory id match every waiver', () => {
+    const result = run(report([{ id: '', severity: 'HIGH' }]), {
+      'fixture.json': waiver(inSevenDays(), ['GHSA-other']),
+    });
+
+    expect(result.status).toBe(1);
+  });
+
+  it('fails when the waiver is revoked rather than approved', () => {
+    const result = run(report([{ id: 'GHSA-high', severity: 'HIGH' }]), {
+      'fixture.json': { ...waiver(inSevenDays()), status: 'revoked' },
+    });
+
+    expect(result.status).toBe(1);
+    expect(result.stderr).toContain('status is "revoked"');
+  });
+
+  it('fails when a waiver omits required schema fields', () => {
+    const incomplete: Record<string, unknown> = { ...waiver(inSevenDays()) };
+    delete incomplete.severity;
+    delete incomplete.owner;
+
+    const result = run(report([{ id: 'GHSA-high', severity: 'HIGH' }]), {
+      'fixture.json': incomplete,
+    });
+
+    expect(result.status).toBe(1);
+    expect(result.stderr).toContain('is missing owner');
+    expect(result.stderr).toContain('has an invalid severity');
+  });
+
+  it('fails closed on an unreadable withdrawn timestamp', () => {
+    const result = run(report([{ id: 'GHSA-high', severity: 'HIGH', withdrawn: 'yes' }]));
+
+    expect(result.status).toBe(1);
+    expect(result.stderr).toContain('unreadable withdrawn timestamp');
   });
 
   it('fails when a waiver file is not valid JSON', () => {

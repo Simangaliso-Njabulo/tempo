@@ -1,6 +1,9 @@
 import { execFileSync } from 'node:child_process';
 import { readdir, readFile } from 'node:fs/promises';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+import { waiverProblems } from './waiver-schema.mjs';
 
 // Runs OSV-Scanner over the lockfile and applies the documented severity rule:
 // a withdrawn advisory is ignored, high and critical findings fail unless an
@@ -13,7 +16,9 @@ import path from 'node:path';
 // findings block merge. This script keeps the full scan and adds the missing
 // rules: a high or critical finding may pass only if a dated, owned, expiring
 // waiver names it, and an expired, revoked, or malformed waiver stops covering
-// it immediately. See D-040 in docs/design/decisions.md.
+// it immediately. Waivers are validated with the same schema as
+// `security-policy`, so the two gates cannot disagree. See D-040 in
+// docs/design/decisions.md.
 //
 // Usage:
 //   node scripts/security/check-osv.mjs                # runs osv-scanner
@@ -25,6 +30,18 @@ const root = process.cwd();
 const waiverDir = path.join(root, 'security', 'waivers');
 const errors = [];
 const fail = (message) => errors.push(message);
+
+// The policy lives next to this script, not next to the working directory:
+// `--input` runs (tests, a captured report) use a temporary cwd but must apply
+// the same waiver limits as CI.
+const scriptRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
+let policy;
+try {
+  policy = JSON.parse(await readFile(path.join(scriptRoot, 'security', 'policy.json'), 'utf8'));
+} catch {
+  console.error('security-osv: could not read security/policy.json, so no waiver can be validated.');
+  process.exit(1);
+}
 
 const inputIndex = process.argv.indexOf('--input');
 const scanner = process.env.OSV_SCANNER || 'osv-scanner';
@@ -123,6 +140,13 @@ async function loadWaivers() {
       fail(`security/waivers/${file} is not valid JSON, so it covers nothing.`);
       continue;
     }
+    // A malformed, expired, or revoked waiver is a finding in its own right and
+    // cannot cover anything. `security-policy` enforces the same schema.
+    const problems = waiverProblems(record, { waiverDays: policy.waiverDays });
+    if (problems.length > 0) {
+      fail(`security/waivers/${file} ${problems.join('; ')}, so it covers nothing.`);
+      continue;
+    }
     waivers.push({ file, record });
   }
   return waivers;
@@ -130,17 +154,23 @@ async function loadWaivers() {
 
 function waiverCovers(waiver, finding) {
   const { record } = waiver;
-  if (record.status !== 'approved') return false;
-  const expires = Date.parse(record.expires);
-  if (!Number.isFinite(expires) || expires < Date.now()) return false;
-
   const ids = new Set();
-  if (Array.isArray(record.advisories)) for (const id of record.advisories) ids.add(String(id));
-  if (Array.isArray(record.findings)) for (const id of record.findings) ids.add(String(id));
-  if (typeof record.finding === 'string') ids.add(record.finding);
-  const named = [finding.id, ...finding.aliases].some(
-    (id) => ids.has(id) || [...ids].some((value) => value.includes(id)),
-  );
+  for (const list of [record.advisories, record.findings]) {
+    if (!Array.isArray(list)) continue;
+    for (const id of list) {
+      const value = String(id).trim();
+      if (value) ids.add(value);
+    }
+  }
+  if (typeof record.finding === 'string' && record.finding.trim()) {
+    ids.add(record.finding.trim());
+  }
+  // Exact id or alias only. A substring match let a waiver for GHSA-other
+  // cover a different advisory, and an empty id matched every waiver.
+  const named = [finding.id, ...finding.aliases]
+    .map((id) => String(id).trim())
+    .filter(Boolean)
+    .some((id) => ids.has(id));
   if (!named) return false;
 
   if (record.package) {
@@ -172,8 +202,16 @@ const ignored = [];
 const blocking = [];
 for (const finding of findings) {
   if (finding.withdrawn) {
-    ignored.push(finding);
-    continue;
+    // Only a parseable timestamp withdraws a finding. A junk string must not
+    // silently downgrade a high or critical advisory to "ignore".
+    if (Number.isFinite(Date.parse(finding.withdrawn))) {
+      ignored.push(finding);
+      continue;
+    }
+    fail(
+      `${finding.id} in ${finding.name}@${finding.version} has an unreadable withdrawn ` +
+        `timestamp (${finding.withdrawn}); treated as an active finding.`,
+    );
   }
   const severity = severityOf(finding);
   if (severity === 'moderate' || severity === 'low') {

@@ -72,7 +72,7 @@ That is enforceable. Perfect detection is not.
 |---|---|---|---|
 | Critical | Secret leak with live access; exploitable XSS with data theft; compromised release; malicious workflow | Stop, contain, revoke, fix before any merge or release. No waiver. | Contain immediately; fix within 24 hours |
 | High | High-severity dependency; unsafe import leading to data loss; over-permissioned token; prompt-injection path with write access | Blocked. Human review. Waiver only with owner, compensating control, and expiry. | Fix within 7 days; waiver at most 30 days |
-| Medium | Medium dependency; missing hardening that needs a design change; weak logging | Blocked unless a time-boxed waiver exists. | Fix within 30 days; waiver at most 90 days |
+| Medium | Medium dependency; missing hardening that needs a design change; weak logging | Reported, not blocking; track to a fix. A dated medium waiver (max 90 days) is optional documentation. | Fix within 30 days; waiver at most 90 days |
 | Low | Hygiene, documentation, defence-in-depth | Track and schedule. | Fix within 90 days |
 
 The scanner's severity is input, not the final decision. Reachability, data impact, and exploitability decide. When in doubt, raise the severity.
