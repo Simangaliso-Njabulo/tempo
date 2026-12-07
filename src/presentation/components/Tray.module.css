@@ -22,12 +22,17 @@
 
 /*
  * The install hint is a footer with its own height. While it is showing, the
- * collapsed tray grows just enough to keep the composer and the hint both
- * visible; the toast measures the tray, so it stays above whichever height
- * this resolves to.
+ * collapsed tray grows enough to keep the composer and the hint both visible;
+ * the toast measures the tray, so it stays above whichever height this resolves
+ * to.
+ *
+ * The ceiling is a share of the viewport, not a pixel fit. The composer, the
+ * empty state, and the hint wrap differently on each platform's text metrics,
+ * and a fixed 216px that fit exactly on one platform pushed the hint below the
+ * tray's fold on another, where it was unreachable until the tray was scrolled.
  */
 .collapsed.withHint {
-  max-height: 216px;
+  max-height: min(52dvh, 340px);
 }
 
 .expanded {
