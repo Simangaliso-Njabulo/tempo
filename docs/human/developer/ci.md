@@ -1,6 +1,6 @@
 # CI
 
-Four workflows. Two of them run on every pull request; together they are the 14 required checks.
+Five workflows. Two of them run on every pull request; together they are the 14 required checks.
 
 ## What runs when
 

@@ -110,6 +110,7 @@ docs/reference/security.md
 docs/reference/ai-development.md
 scripts/loop/**
 scripts/ops/**
+scripts/security/**
 package.json
 package-lock.json
 vite.config.*

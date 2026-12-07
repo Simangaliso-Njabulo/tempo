@@ -20,6 +20,9 @@ test('the undo toast sits above the tray, never on its controls', async ({ page 
 
   // The toast must stop before the tray starts.
   expect(toastBox.y + toastBox.height).toBeLessThanOrEqual(trayBox.y + 1);
+  // ...and it must stay inside the viewport, where the undo button is usable.
+  expect(toastBox.y).toBeGreaterThanOrEqual(0);
+  expect(toastBox.y + toastBox.height).toBeLessThanOrEqual(page.viewportSize()!.height);
 
   // The tray controls stay exposed and usable under it.
   await expect(page.getByRole('button', { name: 'Add block' })).toBeVisible();
@@ -39,4 +42,6 @@ test('the tray keeps the toast above it when the tray grows', async ({ page }) =
   const trayBox = await page.getByRole('region', { name: 'Task tray' }).boundingBox();
   if (!toastBox || !trayBox) throw new Error('missing box');
   expect(toastBox.y + toastBox.height).toBeLessThanOrEqual(trayBox.y + 1);
+  expect(toastBox.y).toBeGreaterThanOrEqual(0);
+  expect(toastBox.y + toastBox.height).toBeLessThanOrEqual(page.viewportSize()!.height);
 });

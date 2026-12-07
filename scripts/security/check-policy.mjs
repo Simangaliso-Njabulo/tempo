@@ -3,6 +3,7 @@ import { readdir, readFile } from 'node:fs/promises';
 import path from 'node:path';
 
 import { checkPullRequestEvidence } from './pr-evidence.mjs';
+import { waiverProblems } from './waiver-schema.mjs';
 
 const root = process.cwd();
 const errors = [];
@@ -109,17 +110,21 @@ async function checkExpiringDir(dir, kind) {
       fail(`${dir}/${file} is not valid JSON.`);
       continue;
     }
+    if (kind === 'waiver') {
+      // One schema for both gates, so a waiver cannot pass here and fail (or
+      // silently pass) in check-osv.
+      for (const problem of waiverProblems(record, { waiverDays: policy.waiverDays })) {
+        fail(`${dir}/${file} ${problem}.`);
+      }
+      continue;
+    }
     for (const key of ['control', 'owner', 'approver', 'expires', 'evidence']) {
       if (!record[key]) fail(`${dir}/${file} is missing ${key}.`);
     }
     if (!Array.isArray(record.evidence) || record.evidence.length === 0) {
       fail(`${dir}/${file} needs at least one evidence entry.`);
     }
-    if (record.severity === 'critical') fail(`${dir}/${file} tries to waive a critical finding.`);
-    if (kind === 'waiver' && !['high', 'medium'].includes(record.severity)) {
-      fail(`${dir}/${file} has an invalid severity.`);
-    }
-    const limit = kind === 'waiver' ? policy.waiverDays[record.severity] : policy.attestationDays;
+    const limit = policy.attestationDays;
     const started = Date.parse(record.attestedAt ?? record.approvedAt);
     const expires = Date.parse(record.expires);
     const remaining = (expires - Date.now()) / 86_400_000;
@@ -143,30 +148,34 @@ if (process.env.GITHUB_EVENT_NAME === 'pull_request' && process.env.GITHUB_EVENT
   }
   if (event) {
     const labels = (event.pull_request?.labels ?? []).map((label) => label.name);
-    const base = event.pull_request.base.ref;
-    try {
-      execFileSync('git', ['fetch', 'origin', base, '--depth=1'], { stdio: 'ignore' });
-    } catch {
-      // The ref may already be present from the checkout; the diff below decides.
-    }
-    let changed = [];
-    try {
-      changed = execFileSync('git', ['diff', '--name-only', `origin/${base}...HEAD`], {
-        encoding: 'utf8',
-      })
-        .split('\n')
-        .filter(Boolean);
-    } catch {
-      fail(`could not diff against origin/${base}; fetch the base branch before running.`);
-    }
-    for (const error of checkPullRequestEvidence({
-      author: event.pull_request?.user?.login ?? '',
-      body: event.pull_request?.body ?? '',
-      labels,
-      changedPaths: changed,
-      protectedPaths: policy.protectedPaths,
-    })) {
-      fail(error);
+    const base = event.pull_request?.base?.ref;
+    if (!base) {
+      fail('the pull-request event payload has no pull_request.base.ref.');
+    } else {
+      try {
+        execFileSync('git', ['fetch', 'origin', base, '--depth=1'], { stdio: 'ignore' });
+      } catch {
+        // The ref may already be present from the checkout; the diff below decides.
+      }
+      let changed = [];
+      try {
+        changed = execFileSync('git', ['diff', '--name-only', `origin/${base}...HEAD`], {
+          encoding: 'utf8',
+        })
+          .split('\n')
+          .filter(Boolean);
+      } catch {
+        fail(`could not diff against origin/${base}; fetch the base branch before running.`);
+      }
+      for (const error of checkPullRequestEvidence({
+        author: event.pull_request?.user?.login ?? '',
+        body: event.pull_request?.body ?? '',
+        labels,
+        changedPaths: changed,
+        protectedPaths: policy.protectedPaths,
+      })) {
+        fail(error);
+      }
     }
   }
 }

@@ -17,7 +17,7 @@ Risk label: {{RISK}}
 Rules:
 
 - Do not invent scope. Implement only what the issue and the approved spec describe.
-- Do not edit GitHub workflows, scripts/loop, branch protection, release configuration, dependency policy, package.json, package-lock.json, the spec, the plans, or AGENTS.md.
+- Do not edit GitHub workflows, scripts/loop, scripts/ops, scripts/security, branch protection, release configuration, dependency policy, package.json, package-lock.json, the spec, the plans, or AGENTS.md.
 - Do not delete, skip, or weaken tests. Do not lower coverage.
 - Do not add a runtime dependency.
 - Do not add a backend, accounts, sync, push, analytics, tracking, or a paid service.

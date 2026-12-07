@@ -26,8 +26,8 @@ const ToastContext = createContext<ToastApi | null>(null);
 /**
  * One toast at a time, queued (spec 7.13). An undo toast lives for six
  * seconds, so a burst of writes never steals an undo affordance from the one
- * before it. The queue is capped at the undo-history depth so a runaway loop
- * cannot grow it without bound.
+ * before it. The queue is capped so a runaway loop cannot grow it without
+ * bound.
  */
 const TOAST_MS = 6_000;
 const QUEUE_LIMIT = 20;
