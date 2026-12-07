@@ -67,7 +67,7 @@ jobs:
         run: npm run security:licenses
       - uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
         with:
-          go-version: '1.24'
+          go-version: '1.25'
           cache: false
       - name: Install OSV-Scanner
         run: |
@@ -97,7 +97,7 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
         with:
-          go-version: '1.24'
+          go-version: '1.25'
           cache: false
       - name: Install actionlint
         run: |
