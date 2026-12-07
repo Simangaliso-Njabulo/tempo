@@ -36,7 +36,7 @@ The evidence check has one exception: a `dependabot[bot]` pull request is exempt
 | CodeQL | On PR, push to `main`, and weekly | Static analysis stays current | Open a security issue; block release |
 | Dependabot | Daily | Dependency updates are proposed | Normal review; vulnerable updates are prioritised |
 | Secret scanning | Continuous, platform | A pushed secret is detected | Revoke, rotate, incident |
-| `drift-audit` | Daily | Branch protection, required checks, pins, scanning, waivers, attestations, Scorecard | Open `security:drift`, apply `loop:paused`, fail |
+| `drift-audit` | Daily | Branch protection, required checks, pins, scanning, waivers, attestations, Scorecard | Open `security:drift`, apply `loop:paused`, fail (one open issue; repeats comment on it) |
 | OpenSSF Scorecard | Weekly | Repository hardening signals | Review findings; not a vanity score |
 | OSV-Scanner | On PR and daily | Known vulnerabilities beyond npm audit | Withdrawn advisories are ignored; a high or critical finding fails unless an unexpired, approved waiver in `security/waivers/` names that advisory ID; moderate and low findings are reported ([D-040](../design/decisions.md)) |
 | SBOM + provenance | Every release | Artifact contents and build origin | Block release |
