@@ -49,13 +49,15 @@ security/attestations/
 | Control | What | Cadence |
 |---|---|---|
 | SEC-09 | Secret scanning, push protection, and no secret in the repository | 90 days |
-| SEC-12 | Branch protection, required checks, CODEOWNERS, admin enforcement | 90 days |
+| SEC-12 | Branch protection, required checks, CODEOWNERS, admin enforcement, and the admin-only repository settings | 90 days |
 | SEC-13 | Auto-merge boundary and protected paths are still configured | 90 days |
 | SEC-15 | Waivers and attestations are current | 90 days |
 | SEC-21 | Loop user, token scope, tool allowlist, and audit log | 90 days |
 | SEC-23 | Drift audit is running and its findings are handled | 90 days |
 | SEC-25 | ASVS Level 2 assessment and N/A justifications | Each major release |
 | SEC-17 | Device and encrypted-export recovery test on a real iPhone | Each release |
+
+`security-policy` validates every record that exists. The drift audit also runs `scripts/security/check-attestations.mjs`, which requires a valid, unexpired record for each control listed in `security/policy.json` → `requiredAttestations` (currently `SEC-12`). The `SEC-12` record covers the admin-only settings that the workflow's `GITHUB_TOKEN` cannot read: branch-protection details, secret scanning, push protection, Dependabot alerts and security updates, private vulnerability reporting, the default workflow-token permission, and the Actions allow-list. A missing, expired, or malformed record is a drift finding, not a warning ([D-042](../design/decisions.md)).
 
 ## Evidence links
 

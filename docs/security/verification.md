@@ -36,7 +36,7 @@ The evidence check has one exception: a `dependabot[bot]` pull request is exempt
 | CodeQL | On PR, push to `main`, and weekly | Static analysis stays current | Open a security issue; block release |
 | Dependabot | Daily | Dependency updates are proposed | Normal review; vulnerable updates are prioritised |
 | Secret scanning | Continuous, platform | A pushed secret is detected | Revoke, rotate, incident |
-| `drift-audit` | Daily | Branch protection, required checks, pins, scanning, waivers, attestations, Scorecard | Open `security:drift`, apply `loop:paused`, fail (one open issue; repeats comment on it) |
+| `drift-audit` | Daily | Readable branch protection, pins, scanning, waivers, required attestations, Scorecard; the admin-only settings are attested | Open `security:drift`, apply `loop:paused`, fail (one open issue; repeats comment on it) |
 | OpenSSF Scorecard | Weekly | Repository hardening signals | Review findings; not a vanity score |
 | OSV-Scanner | On PR and daily | Known vulnerabilities beyond npm audit | Withdrawn advisories are ignored; a high or critical finding fails unless an unexpired, approved waiver in `security/waivers/` names that advisory ID; moderate and low findings are reported ([D-040](../design/decisions.md)) |
 | SBOM + provenance | Every release | Artifact contents and build origin | Block release |
@@ -94,6 +94,17 @@ Three required checks used to fail for reasons unrelated to the change, because 
 A gate that is red for infrastructure reasons is a false signal: it trains people to ignore the check. None of the replacements weakens a threshold — the licence allowlist is stricter than the one dependency review was configured with, because it is enforced on every run rather than only when the API happens to answer. See D-038 in the decision log.
 
 The remaining API-dependent checks are the ones that must be: CodeQL upload, OSV-Scanner's advisory database over the network, and the scheduled drift audit. A failure there is a real failure and is handled as one.
+
+### Settings the workflow token cannot read
+
+`GITHUB_TOKEN` has no `administration` permission. The repository endpoints for branch-protection details, secret scanning, push protection, Dependabot alerts and security updates, private vulnerability reporting, the default workflow-token permission, and the Actions allow-list answer 403 inside Actions, even when the setting is enabled. A verifier that treats 403 as "not enabled" can never pass. That is a false signal, not a finding.
+
+The drift audit therefore has two paths:
+
+- `verify-security-settings.ps1 -Mode ci` proves what the token can read: `branches/main` returns `protected`, and if the protection endpoint is readable the required checks, strict mode, admin enforcement, force-push, deletion, linear history, and conversation resolution are checked too. An unreadable admin-only endpoint is never treated as a missing setting in this mode.
+- `scripts/security/check-attestations.mjs` requires a valid, unexpired attestation for every control in `security/policy.json` → `requiredAttestations`. `SEC-12` covers the admin-only settings, with dated evidence and a 90-day expiry. `security-policy` independently validates the record's schema and dates.
+
+A maintainer generates the evidence with `verify-security-settings.ps1 -Mode admin`, which still checks every setting and fails on any missing one. See [D-042](../design/decisions.md) and [Attestations](attestations/README.md#required-attestations).
 
 ### A finding that has no available fix
 

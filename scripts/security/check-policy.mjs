@@ -2,6 +2,7 @@ import { execFileSync } from 'node:child_process';
 import { readdir, readFile } from 'node:fs/promises';
 import path from 'node:path';
 
+import { attestationProblems } from './attestation-schema.mjs';
 import { checkPullRequestEvidence } from './pr-evidence.mjs';
 import { waiverProblems } from './waiver-schema.mjs';
 
@@ -36,6 +37,7 @@ for (const key of [
   'csp',
   'waiverDays',
   'attestationDays',
+  'requiredAttestations',
   'limits',
 ]) {
   if (!(key in policy)) fail(`policy is missing ${key}.`);
@@ -43,6 +45,9 @@ for (const key of [
 if (policy.version !== 1) fail('policy version must be 1.');
 if (!Array.isArray(policy.requiredChecks) || policy.requiredChecks.length < 14) {
   fail('requiredChecks is incomplete.');
+}
+if (!Array.isArray(policy.requiredAttestations) || policy.requiredAttestations.length === 0) {
+  fail('requiredAttestations must name at least one control.');
 }
 
 const html = await readFile(path.join(root, 'dist/index.html'), 'utf8').catch(() => {
@@ -116,22 +121,12 @@ async function checkExpiringDir(dir, kind) {
       for (const problem of waiverProblems(record, { waiverDays: policy.waiverDays })) {
         fail(`${dir}/${file} ${problem}.`);
       }
-      continue;
-    }
-    for (const key of ['control', 'owner', 'approver', 'expires', 'evidence']) {
-      if (!record[key]) fail(`${dir}/${file} is missing ${key}.`);
-    }
-    if (!Array.isArray(record.evidence) || record.evidence.length === 0) {
-      fail(`${dir}/${file} needs at least one evidence entry.`);
-    }
-    const limit = policy.attestationDays;
-    const started = Date.parse(record.attestedAt ?? record.approvedAt);
-    const expires = Date.parse(record.expires);
-    const remaining = (expires - Date.now()) / 86_400_000;
-    const window = (expires - started) / 86_400_000;
-    if (!Number.isFinite(remaining) || remaining < 0) fail(`${dir}/${file} is expired.`);
-    if (!Number.isFinite(window) || window > limit) {
-      fail(`${dir}/${file} exceeds the ${kind} limit of ${limit} days.`);
+    } else {
+      for (const problem of attestationProblems(record, {
+        attestationDays: policy.attestationDays,
+      })) {
+        fail(`${dir}/${file} ${problem}.`);
+      }
     }
   }
 }

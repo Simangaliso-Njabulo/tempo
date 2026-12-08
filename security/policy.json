@@ -38,5 +38,6 @@
   "csp": "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'",
   "waiverDays": { "high": 30, "medium": 90 },
   "attestationDays": 90,
+  "requiredAttestations": ["SEC-12"],
   "limits": { "changedLines": 400, "changedFiles": 12 }
 }

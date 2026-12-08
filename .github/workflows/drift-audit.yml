@@ -26,13 +26,15 @@ jobs:
       - run: npm ci
       - run: npm run build
       - run: node scripts/security/check-policy.mjs
+      - name: Check required attestations
+        run: node scripts/security/check-attestations.mjs
       - name: Check repository settings
         shell: pwsh
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           REPO_OWNER: ${{ github.repository_owner }}
           REPO_FULL: ${{ github.repository }}
-        run: ./scripts/ops/verify-security-settings.ps1 -Owner $env:REPO_OWNER -Repo $env:REPO_FULL.Split('/')[1]
+        run: ./scripts/ops/verify-security-settings.ps1 -Owner $env:REPO_OWNER -Repo $env:REPO_FULL.Split('/')[1] -Mode ci
       - name: Open or update a drift issue
         if: failure()
         env:
