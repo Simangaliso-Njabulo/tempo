@@ -1,0 +1,49 @@
+{
+  "note": "Redacted snapshot for the SEC-12 attestation. Produced with the repository owner's gh session, which has admin. The drift workflow cannot read these admin-only settings with GITHUB_TOKEN, which is why this record exists (D-042). No tokens, node IDs, or account details are included.",
+  "generatedAt": "2026-12-08T02:41:32.350Z",
+  "commit": "d31a7ae977916ba9686e64d9a46e74705ff233b0",
+  "repository": "https://github.com/Simangaliso-Njabulo/tempo",
+  "branchProtection": {
+    "branch": "main",
+    "protected": true,
+    "strictUpToDateBranch": true,
+    "requiredChecks": [
+      "a11y",
+      "build",
+      "e2e",
+      "lighthouse",
+      "lint",
+      "security-policy",
+      "security-secrets",
+      "security-static",
+      "security-supply-chain",
+      "security-workflows",
+      "size",
+      "typecheck",
+      "unit",
+      "visual"
+    ],
+    "enforceAdmins": true,
+    "allowForcePushes": false,
+    "allowDeletions": false,
+    "requiredLinearHistory": true,
+    "requiredConversationResolution": true
+  },
+  "adminOnlySettings": {
+    "secretScanning": "enabled",
+    "secretScanningPushProtection": "enabled",
+    "privateVulnerabilityReporting": true,
+    "dependabotAlerts": true,
+    "dependabotSecurityUpdates": true,
+    "defaultWorkflowTokenPermission": "read",
+    "actionsAllowed": "selected",
+    "actionsShaPinningRequired": true
+  },
+  "verifier": {
+    "mode": "admin",
+    "exitCode": 0,
+    "output": [
+      "Repository security settings match security/policy.json."
+    ]
+  }
+}

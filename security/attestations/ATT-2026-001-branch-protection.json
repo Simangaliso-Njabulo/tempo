@@ -1,0 +1,18 @@
+{
+  "id": "ATT-2026-001",
+  "control": "SEC-12",
+  "owner": "@Simangaliso-Njabulo",
+  "approver": "@Simangaliso-Njabulo",
+  "attestedAt": "2026-12-08",
+  "expires": "2027-03-08",
+  "scope": "main on github.com/Simangaliso-Njabulo/tempo",
+  "summary": "Branch protection on main requires the 14 checks in security/policy.json, an up-to-date branch, linear history, and conversation resolution, and forbids force pushes and deletion; enforcement applies to admins. Secret scanning and push protection, Dependabot alerts and security updates, private vulnerability reporting, a read-only default workflow token, and the selected-actions allow-list with full-SHA pinning are enabled. Verified with scripts/ops/verify-security-settings.ps1 -Mode admin at commit d31a7ae and captured in the committed evidence file.",
+  "evidence": [
+    "security/attestations/evidence/SEC-12-2026-12-08.json",
+    "https://github.com/Simangaliso-Njabulo/tempo/settings/branches"
+  ],
+  "notVerified": [
+    "GitHub platform-side enforcement cannot be tested from the repository alone.",
+    "The drift-audit workflow's GITHUB_TOKEN cannot read these admin-only settings; the readable subset is checked by scripts/ops/verify-security-settings.ps1 -Mode ci (D-042)."
+  ]
+}
