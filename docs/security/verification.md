@@ -104,6 +104,7 @@ The remaining API-dependent checks are the ones that must be: CodeQL upload, OSV
 - `security-policy` independently validates each waiver's schema, severity, dates, approver, and 30/90-day limit, so the two checks cannot quietly disagree.
 - Without the `osv-scanner` binary on `PATH`, the script fails closed; the CI check remains the source of truth.
 - `src/test/security/check-osv.test.ts` pins the behavior: withdrawn, moderate, low, high, critical, unknown severity, and valid, expired, and malformed waivers.
+- The four moderate `glob`/`minimatch` advisories recorded in D-040 are resolved rather than waived: `overrides` in `package.json` moves `workbox-build`'s `glob` to `^14.0.6`, which brings `minimatch@11.0.11`. `npm audit` and OSV then report zero findings ([D-043](../design/decisions.md)).
 
 ## Artifact inspection
 
