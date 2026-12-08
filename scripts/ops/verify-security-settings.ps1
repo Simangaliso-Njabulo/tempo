@@ -1,6 +1,10 @@
 param(
   [Parameter(Mandatory = $true)][string]$Owner,
-  [Parameter(Mandatory = $true)][string]$Repo
+  [Parameter(Mandatory = $true)][string]$Repo,
+  # 'admin' verifies every setting and is what a maintainer runs locally before
+  # an attestation. 'ci' verifies only what the workflow's GITHUB_TOKEN can read;
+  # the admin-only settings are covered by the SEC-12 attestation instead.
+  [ValidateSet('admin', 'ci')][string]$Mode = 'admin'
 )
 
 $ErrorActionPreference = 'Stop'
@@ -34,9 +38,23 @@ function Test-Endpoint {
 
 $policy = Get-Content (Join-Path $PSScriptRoot '..\..\security\policy.json') -Raw | ConvertFrom-Json
 
+# `branches/main` is readable with `contents: read`; `/protection` needs admin.
+# In CI the details endpoint may be unreadable, so the readable state still
+# proves the branch is protected and the SEC-12 attestation covers the rest.
 $protection = Get-Json "repos/$Owner/$Repo/branches/main/protection"
 if (-not $protection) {
-  $problems += 'main has no branch protection.'
+  if ($Mode -eq 'admin') {
+    $problems += 'main has no branch protection.'
+  } else {
+    $branch = Get-Json "repos/$Owner/$Repo/branches/main"
+    if (-not $branch) {
+      $problems += 'Could not read the main branch.'
+    } elseif (-not $branch.protected) {
+      $problems += 'main is not a protected branch.'
+    } else {
+      Write-Host 'NOTE: branch protection details are covered by the SEC-12 attestation.'
+    }
+  }
 } else {
   $required = @($policy.requiredChecks)
   $statusChecks = $protection.required_status_checks
@@ -69,42 +87,46 @@ if (-not $protection) {
   }
 }
 
-$repoInfo = Get-Json "repos/$Owner/$Repo"
-if (-not $repoInfo) {
-  $problems += 'Could not read repository settings.'
+if ($Mode -eq 'admin') {
+  $repoInfo = Get-Json "repos/$Owner/$Repo"
+  if (-not $repoInfo) {
+    $problems += 'Could not read repository settings.'
+  } else {
+    if ($repoInfo.security_and_analysis.secret_scanning.status -ne 'enabled') {
+      $problems += 'Secret scanning is not enabled.'
+    }
+    if ($repoInfo.security_and_analysis.secret_scanning_push_protection.status -ne 'enabled') {
+      $problems += 'Secret scanning push protection is not enabled.'
+    }
+  }
+
+  if (-not (Test-Endpoint "repos/$Owner/$Repo/private-vulnerability-reporting")) {
+    $problems += 'Private vulnerability reporting is not enabled.'
+  }
+
+  if (-not (Test-Endpoint "repos/$Owner/$Repo/vulnerability-alerts")) {
+    $problems += 'Dependabot alerts are not enabled.'
+  }
+
+  $automatedSecurityFixes = Get-Json "repos/$Owner/$Repo/automated-security-fixes"
+  if (-not $automatedSecurityFixes -or -not $automatedSecurityFixes.enabled) {
+    $problems += 'Dependabot security updates are not enabled.'
+  }
+
+  $workflowPermissions = Get-Json "repos/$Owner/$Repo/actions/permissions/workflow"
+  if (-not $workflowPermissions -or $workflowPermissions.default_workflow_permissions -ne 'read') {
+    $problems += 'The default workflow token is not read-only.'
+  }
+
+  $actionsPermissions = Get-Json "repos/$Owner/$Repo/actions/permissions"
+  if (-not $actionsPermissions -or $actionsPermissions.allowed_actions -ne 'selected') {
+    $problems += 'Actions are not restricted to selected creators.'
+  }
+  if ($actionsPermissions -and -not $actionsPermissions.sha_pinning_required) {
+    $problems += 'Actions are not required to pin to a full commit SHA.'
+  }
 } else {
-  if ($repoInfo.security_and_analysis.secret_scanning.status -ne 'enabled') {
-    $problems += 'Secret scanning is not enabled.'
-  }
-  if ($repoInfo.security_and_analysis.secret_scanning_push_protection.status -ne 'enabled') {
-    $problems += 'Secret scanning push protection is not enabled.'
-  }
-}
-
-if (-not (Test-Endpoint "repos/$Owner/$Repo/private-vulnerability-reporting")) {
-  $problems += 'Private vulnerability reporting is not enabled.'
-}
-
-if (-not (Test-Endpoint "repos/$Owner/$Repo/vulnerability-alerts")) {
-  $problems += 'Dependabot alerts are not enabled.'
-}
-
-$automatedSecurityFixes = Get-Json "repos/$Owner/$Repo/automated-security-fixes"
-if (-not $automatedSecurityFixes -or -not $automatedSecurityFixes.enabled) {
-  $problems += 'Dependabot security updates are not enabled.'
-}
-
-$workflowPermissions = Get-Json "repos/$Owner/$Repo/actions/permissions/workflow"
-if (-not $workflowPermissions -or $workflowPermissions.default_workflow_permissions -ne 'read') {
-  $problems += 'The default workflow token is not read-only.'
-}
-
-$actionsPermissions = Get-Json "repos/$Owner/$Repo/actions/permissions"
-if (-not $actionsPermissions -or $actionsPermissions.allowed_actions -ne 'selected') {
-  $problems += 'Actions are not restricted to selected creators.'
-}
-if ($actionsPermissions -and -not $actionsPermissions.sha_pinning_required) {
-  $problems += 'Actions are not required to pin to a full commit SHA.'
+  Write-Host 'NOTE: admin-only repository settings are covered by the SEC-12 attestation.'
 }
 
 if ($problems.Count -gt 0) {
@@ -112,4 +134,8 @@ if ($problems.Count -gt 0) {
   exit 1
 }
 
-Write-Host 'Repository security settings match security/policy.json.'
+if ($Mode -eq 'admin') {
+  Write-Host 'Repository security settings match security/policy.json.'
+} else {
+  Write-Host 'Readable repository settings match security/policy.json; admin-only settings are covered by the SEC-12 attestation.'
+}

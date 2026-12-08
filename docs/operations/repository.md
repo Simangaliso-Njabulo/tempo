@@ -61,7 +61,7 @@ Run this before the first public deploy and after any change to the licence, the
 - [ ] `npm run verify:security` passes with `actionlint` and `gitleaks` installed.
 - [ ] The production artifact has the approved CSP, no inline script, and no third-party origin.
 - [ ] No secret, token, or personal plan data appears in the diff, the history, or a screenshot.
-- [ ] Branch protection and secret scanning are verified by `verify-security-settings.ps1`.
+- [ ] Branch protection and the admin-only repository settings are verified by `verify-security-settings.ps1` and a current SEC-12 attestation.
 - [ ] The Pages deployment answers at the published URL.
 
 ## Labels
@@ -83,7 +83,7 @@ Run this before the first public deploy and after any change to the licence, the
 
 ## Settings drift
 
-`.github/workflows/drift-audit.yml` runs `scripts/ops/verify-security-settings.ps1` daily. A missing setting, an expired waiver, or a stale attestation opens a `security:drift` issue with `loop:paused` and fails the audit. Later failures comment on that same issue instead of opening another, so there is always exactly one open pause switch to work from. The loop reads the open issue and refuses to run.
+`.github/workflows/drift-audit.yml` runs `scripts/ops/verify-security-settings.ps1 -Mode ci` and `scripts/security/check-attestations.mjs` daily. A missing readable setting, a missing or expired required attestation, an expired waiver, or a stale attestation opens a `security:drift` issue with `loop:paused` and fails the audit. The admin-only settings (branch-protection details, secret scanning, push protection, Dependabot, private vulnerability reporting, the workflow token, and the Actions allow-list) are recorded by the SEC-12 attestation, because `GITHUB_TOKEN` has no `administration` permission. Run the verifier with `-Mode admin` locally to generate that evidence. Later failures comment on the same issue instead of opening another, so there is always exactly one open pause switch to work from. The loop reads the open issue and refuses to run.
 
 ## Rotating the loop token
 
