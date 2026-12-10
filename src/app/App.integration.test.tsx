@@ -155,7 +155,7 @@ integrationTest('persists the theme and time format from settings', async () => 
   const dialog = await screen.findByRole('dialog', { name: 'Settings' });
   await user.click(within(dialog).getByRole('button', { name: 'Light' }));
   await user.click(within(dialog).getByRole('button', { name: '24h' }));
-  await user.click(within(dialog).getByRole('button', { name: 'Done' }));
+  await user.click(within(dialog).getByRole('button', { name: 'Close' }));
 
   await waitFor(() => expect(document.documentElement.dataset.theme).toBe('light'));
   await waitFor(() => expect(blockNamed(/Task Deep work 09:00/)).toBeInTheDocument());

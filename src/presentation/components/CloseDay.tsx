@@ -114,20 +114,7 @@ export function CloseDay({
 
   return (
     <>
-      <Sheet
-        open={open}
-        title="Close the day"
-        onClose={onClose}
-        footer={
-          <>
-            <button type="button" className={styles.primary} onClick={onClose}>
-              <Icon name="check-circle" size={18} />
-              Done
-            </button>
-            <span className={styles.hint}>Nothing moves until midnight.</span>
-          </>
-        }
-      >
+      <Sheet open={open} title="Close the day" onClose={onClose}>
         <section className={styles.section}>
           <p className={styles.summary}>{dayLabel(date)}</p>
           <p className={styles.summary}>
@@ -137,6 +124,7 @@ export function CloseDay({
             <span>{planned} planned</span>
             <span>{carried} carried over</span>
           </p>
+          <p className={styles.hint}>Nothing moves until midnight.</p>
         </section>
 
         {error ? (

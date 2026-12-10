@@ -336,7 +336,7 @@ Why: this honors “auto-reflow” without surprising the user or silently rewri
 
 - One sheet at a time. No nested sheets.
 - Detents: 60% and 90%. Drag handle only; content scrolls independently.
-- Scrim tap dismisses only when there are no unsaved changes. Edits autosave as drafts; “Done” commits.
+- Scrim tap dismisses only when there are no unsaved changes. Edits apply immediately and are undoable, so the sticky header X is the only dismiss; a footer appears only when it holds a real action (Add block's primary, a destructive confirmation's safe escape).
 - Focus trap; Escape and the iOS back gesture close; focus returns to the trigger.
 - Native `<input type="time">` for time selection; no custom wheel picker.
 - Keyboard-aware: the sheet lifts above `visualViewport`; focused inputs scroll into view; 17 px input text.

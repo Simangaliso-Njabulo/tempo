@@ -240,17 +240,7 @@ function ImportExportOpen({
 
   return (
     <>
-      <Sheet
-        open
-        title="Data and backup"
-        onClose={onClose}
-        footer={
-          <button type="button" className={styles.primary} onClick={onClose}>
-            <Icon name="check-circle" size={18} />
-            Done
-          </button>
-        }
-      >
+      <Sheet open title="Data and backup" onClose={onClose}>
         <section className={styles.section} aria-label="Export backup">
           <h3 className={styles.sectionTitle}>Export backup</h3>
           <p className={styles.hint}>A backup is a file you keep. TEMPO never uploads it.</p>

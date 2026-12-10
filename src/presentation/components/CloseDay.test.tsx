@@ -123,5 +123,6 @@ it('pairs the close-out actions with icons but keeps their words', () => {
     expect(button).toHaveTextContent(name);
   }
 
-  expect(screen.getByRole('button', { name: 'Done' }).querySelector('svg')).not.toBeNull();
+  expect(screen.queryByRole('button', { name: 'Done' })).not.toBeInTheDocument();
+  expect(screen.getByText('Nothing moves until midnight.')).toBeInTheDocument();
 });

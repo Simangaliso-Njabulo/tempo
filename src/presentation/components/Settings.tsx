@@ -110,17 +110,7 @@ export function Settings({
   };
 
   return (
-    <Sheet
-      open={open}
-      title="Settings"
-      onClose={onClose}
-      footer={
-        <button type="button" className={styles.primary} onClick={onClose}>
-          <Icon name="check-circle" size={18} />
-          Done
-        </button>
-      }
-    >
+    <Sheet open={open} title="Settings" onClose={onClose}>
       {error ? (
         <p className={styles.error} role="alert">
           {error}
