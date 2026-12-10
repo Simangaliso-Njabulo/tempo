@@ -245,6 +245,7 @@ Rules:
 - 24 px grid, 1.75 px stroke, round caps, no filled icons except the active state.
 - Inline SVG sprite; no icon font.
 - Icons always pair with text for critical actions.
+- Navigation and utility controls may be icon-only when each keeps a 44 pt target, an accessible name, and a tooltip. Destructive or irreversible actions always keep the word.
 - No emoji in the UI. Emoji break the visual system and render inconsistently.
 - Brand motif: the “tempo dot” — a 4 px violet dot on a 2 px vertical line. Used in the now line, the wordmark, and the empty state.
 

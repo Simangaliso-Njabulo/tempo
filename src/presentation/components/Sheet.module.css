@@ -44,11 +44,15 @@
 }
 
 .close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--tempo-hit-target);
   min-height: var(--tempo-hit-target);
   border: 0;
   background: transparent;
   color: var(--tempo-color-accent-text);
-  padding: 0 var(--tempo-space-2);
+  padding: 0;
   font-weight: var(--tempo-font-weight-semibold);
 }
 
@@ -118,6 +122,10 @@ fieldset.section {
 .segment,
 .tab,
 .link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--tempo-space-2);
   min-height: var(--tempo-hit-target);
   border: 1px solid var(--tempo-color-line);
   border-radius: var(--tempo-radius-md);

@@ -3,6 +3,7 @@ import type { Block } from '../../domain/entities/block';
 import type { Task } from '../../domain/entities/task';
 import type { LocalDate } from '../../domain/values/local-date';
 import { formatDuration, formatTime, type TimeFormat } from '../utils/format-time';
+import { Icon } from './Icon';
 import { Sheet } from './Sheet';
 import styles from './Sheet.module.css';
 
@@ -120,6 +121,7 @@ export function CloseDay({
         footer={
           <>
             <button type="button" className={styles.primary} onClick={onClose}>
+              <Icon name="check-circle" size={18} />
               Done
             </button>
             <span className={styles.hint}>Nothing moves until midnight.</span>
@@ -171,6 +173,7 @@ export function CloseDay({
                           disabled={busyTask === taskId}
                           onClick={() => void keep(taskId)}
                         >
+                          <Icon name="sunrise" size={18} />
                           Keep for tomorrow
                         </button>
                         <button
@@ -179,6 +182,7 @@ export function CloseDay({
                           disabled={busyTask === taskId}
                           onClick={() => setLettingGo(group)}
                         >
+                          <Icon name="archive" size={18} />
                           Let go
                         </button>
                       </div>
@@ -200,6 +204,7 @@ export function CloseDay({
         footer={
           <>
             <button type="button" className={styles.danger} onClick={() => void letGo()}>
+              <Icon name="archive" size={18} />
               Archive task
             </button>
             <button type="button" className={styles.quiet} onClick={() => setLettingGo(null)}>

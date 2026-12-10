@@ -94,3 +94,20 @@ it('shows the use-case error and stays open when adding fails', async () => {
   expect(await screen.findByRole('alert')).toHaveTextContent('That time is already taken.');
   expect(onClose).not.toHaveBeenCalled();
 });
+
+it('pairs each block type tab with its icon', () => {
+  render(<AddSheet {...props()} />);
+
+  for (const name of ['Task', 'Focus', 'Break']) {
+    const tab = screen.getByRole('tab', { name });
+    expect(tab.querySelector('svg')).not.toBeNull();
+    expect(tab).toHaveTextContent(name);
+  }
+});
+
+it('offers one dismiss control: the sheet close button, not a second cancel', () => {
+  render(<AddSheet {...props()} />);
+
+  expect(screen.getByRole('button', { name: 'Close' })).toBeInTheDocument();
+  expect(screen.queryByRole('button', { name: 'Cancel' })).not.toBeInTheDocument();
+});

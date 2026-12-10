@@ -1,6 +1,7 @@
 import { useState, type ChangeEvent, type FormEvent } from 'react';
 import type { ImportSummary } from '../../application/ports/backup-gateway';
 import { formatBackupDate, formatStorageUsage, type StorageSummary } from '../utils/format-storage';
+import { Icon } from './Icon';
 import { Sheet } from './Sheet';
 import styles from './Sheet.module.css';
 
@@ -245,6 +246,7 @@ function ImportExportOpen({
         onClose={onClose}
         footer={
           <button type="button" className={styles.primary} onClick={onClose}>
+            <Icon name="check-circle" size={18} />
             Done
           </button>
         }
@@ -259,6 +261,7 @@ function ImportExportOpen({
               disabled={exporting}
               onClick={() => void runExport()}
             >
+              <Icon name="upload" size={18} />
               Plain JSON
             </button>
             <button
@@ -270,6 +273,7 @@ function ImportExportOpen({
                 setEncrypting((value) => !value);
               }}
             >
+              <Icon name="upload" size={18} />
               Encrypted JSON
             </button>
           </div>
@@ -301,6 +305,7 @@ function ImportExportOpen({
               </p>
               <div className={styles.actions}>
                 <button type="submit" className={styles.primary} disabled={exporting}>
+                  <Icon name="upload" size={18} />
                   Make encrypted backup
                 </button>
                 <button
@@ -382,6 +387,7 @@ function ImportExportOpen({
                   disabled={importing}
                   onClick={submitImport}
                 >
+                  <Icon name="download" size={18} />
                   Import
                 </button>
               </div>
@@ -404,6 +410,7 @@ function ImportExportOpen({
           <h3 className={styles.sectionTitle}>Calendar</h3>
           <div className={styles.actions}>
             <button type="button" className={styles.button} onClick={() => void exportIcs()}>
+              <Icon name="calendar-up" size={18} />
               Export .ics
             </button>
           </div>
@@ -475,6 +482,7 @@ function ImportExportOpen({
         </p>
         <div className={styles.actions}>
           <button type="button" className={styles.button} disabled={exporting} onClick={() => void exportCurrentFirst()}>
+            <Icon name="upload" size={18} />
             Export current data first
           </button>
         </div>

@@ -2,6 +2,7 @@ import { useState, type FormEvent } from 'react';
 import type { Task } from '../../domain/entities/task';
 import { isLocalDate, type LocalDate } from '../../domain/values/local-date';
 import { formatDuration, parseTimeInput, toTimeInput } from '../utils/format-time';
+import { Icon } from './Icon';
 import { Sheet } from './Sheet';
 import styles from './Sheet.module.css';
 
@@ -151,6 +152,7 @@ function AddSheetOpen({
                 className={`${styles.tab} ${tab === value ? styles.tabSelected : ''}`}
                 onClick={() => chooseTab(value)}
               >
+                <Icon name={value} size={16} />
                 {value === 'task' ? 'Task' : value === 'focus' ? 'Focus' : 'Break'}
               </button>
             ))}
@@ -206,9 +208,6 @@ function AddSheetOpen({
         <div className={styles.actions}>
           <button type="submit" className={styles.primary} disabled={saving}>
             Add
-          </button>
-          <button type="button" className={styles.quiet} onClick={onClose}>
-            Cancel
           </button>
         </div>
       </form>
