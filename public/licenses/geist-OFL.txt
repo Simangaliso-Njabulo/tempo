@@ -1,7 +1,7 @@
-Geist Sans 5.3.0 - OFL-1.1
+Geist Sans 5.3.1 - OFL-1.1
 ====================================
 
-Package: @fontsource-variable/geist@5.3.0 | Licence: OFL-1.1
+Package: @fontsource-variable/geist@5.3.1 | Licence: OFL-1.1
 Source: https://github.com/vercel/geist-font
 
 TEMPO ships the latin subset of Geist Sans as a WOFF2 file. This licence text
