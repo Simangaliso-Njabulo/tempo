@@ -27,7 +27,7 @@ test('export, reset, and import restores the local day', async ({ page }) => {
   await page.getByRole('button', { name: 'Import', exact: true }).click();
   await page.getByRole('button', { name: 'Replace data' }).click();
   await expect(page.getByText(/Imported/)).toBeVisible();
-  await page.getByRole('button', { name: 'Close' }).click();
+  await page.getByRole('button', { name: 'Close', exact: true }).click();
 
   await expect(page.getByRole('button', { name: 'Backup me', exact: true })).toBeVisible();
 });
