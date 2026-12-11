@@ -125,10 +125,36 @@ it('links the licences that ship with the build', () => {
   expect(screen.getByText('Version 0.1.0')).toBeInTheDocument();
 });
 
+it('offers one dismiss control: the header close, not a footer Done', () => {
+  render(<Settings {...props()} />);
+
+  expect(screen.getByRole('button', { name: 'Close' })).toBeInTheDocument();
+  expect(screen.queryByRole('button', { name: 'Done' })).not.toBeInTheDocument();
+});
+
 it('shows a plain error when a setting cannot be saved', async () => {
   const onUpdate = vi.fn().mockRejectedValue(new Error('That setting could not be saved.'));
   render(<Settings {...props({ onUpdate })} />);
 
   await userEvent.click(screen.getByRole('button', { name: 'Dark' }));
   expect(await screen.findByRole('alert')).toHaveTextContent('That setting could not be saved.');
+});
+
+it('pairs the settings actions with icons while keeping their names', () => {
+  render(<Settings {...props()} />);
+
+  for (const name of ['Dark', 'Light', 'Data and backup', 'Export .ics']) {
+    const button = screen.getByRole('button', { name });
+    expect(button.querySelector('svg')).not.toBeNull();
+    expect(button).toHaveTextContent(name);
+  }
+
+  // Both theme and time format have a "System" segment; only the theme is iconed.
+  const system = screen.getAllByRole('button', { name: 'System' });
+  expect(system[0]?.querySelector('svg')).not.toBeNull();
+  expect(system[1]?.querySelector('svg')).toBeNull();
+
+  const edit = screen.getByRole('button', { name: 'Edit Morning walk' });
+  expect(edit.querySelector('svg')).not.toBeNull();
+  expect(edit).toHaveTextContent('');
 });

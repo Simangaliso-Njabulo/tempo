@@ -1,5 +1,6 @@
 import { useEffect, useRef, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
+import { Icon } from './Icon';
 import styles from './Sheet.module.css';
 
 export function Sheet({
@@ -72,8 +73,14 @@ export function Sheet({
       >
         <header className={styles.header}>
           <h2>{title}</h2>
-          <button type="button" className={styles.close} onClick={onClose} aria-label="Close">
-            Close
+          <button
+            type="button"
+            className={styles.close}
+            onClick={onClose}
+            aria-label="Close"
+            title="Close"
+          >
+            <Icon name="x-circle" size={22} />
           </button>
         </header>
         <div className={styles.body}>{children}</div>

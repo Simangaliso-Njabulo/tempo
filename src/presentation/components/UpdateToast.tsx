@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useRegisterSW } from 'virtual:pwa-register/react';
+import { Icon } from './Icon';
 import styles from './UpdateToast.module.css';
 
 /**
@@ -59,6 +60,7 @@ export function UpdateToast() {
           void updateServiceWorker(true);
         }}
       >
+        <Icon name="refresh-cw" size={16} />
         Reload
       </button>
       <button type="button" className={styles.dismiss} onClick={() => setNeedRefresh(false)}>

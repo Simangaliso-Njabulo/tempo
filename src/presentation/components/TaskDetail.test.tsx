@@ -72,6 +72,19 @@ it('offers Reopen for a done block and no archive for a standalone block', async
 
   expect(screen.queryByText('Carried over')).not.toBeInTheDocument();
   expect(screen.queryByRole('button', { name: 'Archive task' })).not.toBeInTheDocument();
-  await userEvent.click(screen.getByRole('button', { name: 'Reopen' }));
+  const reopen = screen.getByRole('button', { name: 'Reopen' });
+  expect(reopen.querySelector('svg')).not.toBeNull();
+  expect(reopen).toHaveTextContent('Reopen');
+  await userEvent.click(reopen);
   expect(onReopen).toHaveBeenCalled();
+});
+
+it('pairs the block actions with icons but keeps their words', () => {
+  render(<TaskDetail {...props()} />);
+
+  for (const name of ['Complete', 'Delete block', 'Archive task']) {
+    const button = screen.getByRole('button', { name });
+    expect(button.querySelector('svg')).not.toBeNull();
+    expect(button).toHaveTextContent(name);
+  }
 });

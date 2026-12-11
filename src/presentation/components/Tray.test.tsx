@@ -153,3 +153,19 @@ it('does not commit a tray drag that stays inside the threshold', () => {
   expect(onCommit).not.toHaveBeenCalled();
   expect(result.current.drag).toBeNull();
 });
+
+it('draws the tray actions as icons while keeping their names', async () => {
+  render(<Tray {...props({ routines: [routine] })} />);
+
+  for (const name of ['Plan', 'Add block', 'Add', 'Place Carried']) {
+    const button = screen.getByRole('button', { name });
+    expect(button.querySelector('svg')).not.toBeNull();
+    expect(button).toHaveTextContent('');
+  }
+
+  await userEvent.click(screen.getByRole('button', { name: 'Plan' }));
+  for (const name of ['Collapse', 'Place', 'Skip Morning walk']) {
+    const button = screen.getByRole('button', { name });
+    expect(button.querySelector('svg')).not.toBeNull();
+  }
+});

@@ -1,4 +1,5 @@
 import { DateNav } from './DateNav';
+import { Icon } from './Icon';
 import styles from './Header.module.css';
 
 export function Header({
@@ -22,12 +23,24 @@ export function Header({
         <strong className={styles.brand}>TEMPO</strong>
         <div className={styles.actions}>
           {canCloseDay ? (
-            <button type="button" className={styles.action} onClick={onCloseDay}>
-              Close day
+            <button
+              type="button"
+              className={styles.action}
+              onClick={onCloseDay}
+              aria-label="Close day"
+              title="Close day"
+            >
+              <Icon name="check" size={20} />
             </button>
           ) : null}
-          <button type="button" className={styles.action} onClick={onSettings} aria-label="Settings">
-            Settings
+          <button
+            type="button"
+            className={styles.action}
+            onClick={onSettings}
+            aria-label="Settings"
+            title="Settings"
+          >
+            <Icon name="settings" size={20} />
           </button>
         </div>
       </div>

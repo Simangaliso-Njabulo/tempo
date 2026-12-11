@@ -1,4 +1,5 @@
 import type { Task } from '../../domain/entities/task';
+import { Icon } from './Icon';
 import { Sheet } from './Sheet';
 import styles from './Sheet.module.css';
 
@@ -24,9 +25,11 @@ export function TaskSheet({
       footer={
         <>
           <button type="button" className={styles.primary} onClick={() => onPlace(task)}>
+            <Icon name="calendar-plus" size={18} />
             Place
           </button>
           <button type="button" className={styles.quiet} onClick={() => onArchive(task)}>
+            <Icon name="archive" size={18} />
             Archive task
           </button>
         </>

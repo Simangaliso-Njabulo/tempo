@@ -30,3 +30,13 @@ it('cannot move past today and ignores unparseable dates', () => {
   fireEvent.change(input, { target: { value: '2026-10-20' } });
   expect(onChange).toHaveBeenCalledWith('2026-10-20');
 });
+
+it('draws the day controls as icons while keeping their names', () => {
+  render(<DateNav date="2026-10-25" today="2026-10-26" onChange={vi.fn()} />);
+
+  for (const name of ['Previous day', 'Today', 'Next day']) {
+    const button = screen.getByRole('button', { name });
+    expect(button.querySelector('svg')).not.toBeNull();
+    expect(button).toHaveTextContent('');
+  }
+});

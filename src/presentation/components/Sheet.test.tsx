@@ -87,3 +87,15 @@ it('focuses the panel on open and returns focus on close', () => {
   expect(trigger).toHaveFocus();
   trigger.remove();
 });
+
+it('draws the close control as an icon without losing its name', () => {
+  render(
+    <Sheet open title="Example" onClose={() => undefined}>
+      <p>Inside</p>
+    </Sheet>,
+  );
+
+  const close = screen.getByRole('button', { name: 'Close' });
+  expect(close.querySelector('svg')).not.toBeNull();
+  expect(close).toHaveTextContent('');
+});

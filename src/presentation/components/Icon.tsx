@@ -10,7 +10,32 @@ export type IconName =
   | 'warning'
   | 'storage'
   | 'share'
-  | 'clock';
+  | 'clock'
+  | 'settings'
+  | 'check'
+  | 'calendar-dot'
+  | 'chevron-left'
+  | 'chevron-right'
+  | 'chevron-up'
+  | 'plus'
+  | 'arrow-right'
+  | 'calendar-plus'
+  | 'skip-forward'
+  | 'x-circle'
+  | 'check-circle'
+  | 'rotate-ccw'
+  | 'trash'
+  | 'sunrise'
+  | 'archive'
+  | 'database'
+  | 'upload'
+  | 'download'
+  | 'calendar-up'
+  | 'refresh-cw'
+  | 'monitor'
+  | 'moon'
+  | 'sun'
+  | 'pencil';
 
 export const ICON_LABEL: Record<IconName, string> = {
   task: 'Task',
@@ -23,6 +48,31 @@ export const ICON_LABEL: Record<IconName, string> = {
   storage: 'On this iPhone',
   share: 'Share',
   clock: 'Time',
+  settings: 'Settings',
+  check: 'Done',
+  'calendar-dot': 'Today',
+  'chevron-left': 'Previous',
+  'chevron-right': 'Next',
+  'chevron-up': 'Expand',
+  plus: 'Add',
+  'arrow-right': 'Add',
+  'calendar-plus': 'Place',
+  'skip-forward': 'Skip',
+  'x-circle': 'Close',
+  'check-circle': 'Done',
+  'rotate-ccw': 'Reopen',
+  trash: 'Delete',
+  sunrise: 'Tomorrow',
+  archive: 'Archive',
+  database: 'Data and backup',
+  upload: 'Export',
+  download: 'Import',
+  'calendar-up': 'Calendar',
+  'refresh-cw': 'Reload',
+  monitor: 'System',
+  moon: 'Dark',
+  sun: 'Light',
+  pencil: 'Edit',
 };
 
 /**
@@ -46,7 +96,7 @@ export function Icon({
       viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"
-      strokeWidth={1.5}
+      strokeWidth={1.75}
       strokeLinecap="round"
       strokeLinejoin="round"
       {...props}

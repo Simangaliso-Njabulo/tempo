@@ -25,6 +25,10 @@
 .actions button,
 .chips button,
 .quiet {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--tempo-space-1);
   min-height: var(--tempo-hit-target);
   border: 1px solid var(--tempo-color-line);
   border-radius: var(--tempo-radius-md);

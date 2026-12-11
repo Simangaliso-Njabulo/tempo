@@ -7,6 +7,9 @@
 
 .step,
 .today {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   min-height: var(--tempo-hit-target);
   min-width: var(--tempo-hit-target);
   padding: 0 var(--tempo-space-3);
@@ -15,6 +18,10 @@
   background: transparent;
   color: var(--tempo-color-text-secondary);
   font-size: var(--tempo-font-size-callout);
+}
+
+.today {
+  padding: 0;
 }
 
 .step {
@@ -60,6 +67,6 @@
   border-radius: var(--tempo-radius-md);
   background: var(--tempo-color-surface-1);
   color: var(--tempo-color-text-primary);
-  font-size: var(--tempo-font-size-callout);
+  font-size: var(--tempo-font-size-body);
   font-variant-numeric: tabular-nums;
 }
