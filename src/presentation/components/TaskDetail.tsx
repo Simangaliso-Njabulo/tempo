@@ -1,6 +1,7 @@
 import type { Block } from '../../domain/entities/block';
 import type { Task } from '../../domain/entities/task';
 import { formatDuration, formatTime, parseTimeInput, toTimeInput, type TimeFormat } from '../utils/format-time';
+import { Icon } from './Icon';
 import { Sheet } from './Sheet';
 import styles from './TaskDetail.module.css';
 
@@ -42,14 +43,17 @@ export function TaskDetail({
       <div className={styles.actions}>
         {block.status === 'planned' ? (
           <button type="button" className={styles.primary} onClick={onComplete}>
+            <Icon name="check-circle" size={18} />
             Complete
           </button>
         ) : (
           <button type="button" className={styles.primary} onClick={onReopen}>
+            <Icon name="rotate-ccw" size={18} />
             Reopen
           </button>
         )}
         <button type="button" onClick={onDelete}>
+          <Icon name="trash" size={18} />
           Delete block
         </button>
       </div>
@@ -88,6 +92,7 @@ export function TaskDetail({
       {task ? (
         <section className={styles.section}>
           <button type="button" className={styles.quiet} onClick={onArchive}>
+            <Icon name="archive" size={18} />
             Archive task
           </button>
         </section>

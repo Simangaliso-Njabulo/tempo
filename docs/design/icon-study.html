@@ -1,0 +1,1201 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>TEMPO — button icon study</title>
+    <style>
+      :root,
+      [data-theme='dark'] {
+        color-scheme: dark;
+        --bg: #05070c;
+        --surface-1: #0c1220;
+        --surface-2: #131b2e;
+        --line: #1d2740;
+        --text-primary: #f4f5f9;
+        --text-secondary: #aeb6c8;
+        --text-tertiary: #7e889f;
+        --accent: #7b5cff;
+        --accent-text: #a99bff;
+        --accent-fill: #6746ea;
+        --danger: #ff8a8a;
+        --success: #6ed6a0;
+        --shadow: 0 18px 48px rgb(0 0 0 / 45%);
+      }
+      [data-theme='light'] {
+        color-scheme: light;
+        --bg: #f8f7f4;
+        --surface-1: #ffffff;
+        --surface-2: #f1efea;
+        --line: #e4e0d8;
+        --text-primary: #171a21;
+        --text-secondary: #4f5563;
+        --text-tertiary: #666c7a;
+        --accent: #6746ea;
+        --accent-text: #5a38d6;
+        --accent-fill: #6746ea;
+        --danger: #b4232b;
+        --success: #166b43;
+        --shadow: 0 18px 48px rgb(31 35 48 / 18%);
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+      }
+      body {
+        background: var(--bg);
+        color: var(--text-primary);
+        font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        font-size: 15px;
+        line-height: 1.45;
+        padding-bottom: 96px;
+      }
+      .wrap {
+        max-width: 1120px;
+        margin: 0 auto;
+        padding: 0 20px;
+      }
+      .bar {
+        position: sticky;
+        top: 0;
+        z-index: 10;
+        backdrop-filter: blur(10px);
+        background: color-mix(in srgb, var(--bg) 88%, transparent);
+        border-bottom: 1px solid var(--line);
+      }
+      .bar .wrap {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        min-height: 60px;
+      }
+      .wordmark {
+        font-weight: 600;
+        letter-spacing: 0.08em;
+        margin-right: auto;
+        font-size: 20px;
+      }
+      .seg {
+        display: inline-flex;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        overflow: hidden;
+      }
+      .seg button {
+        min-height: 44px;
+        padding: 0 14px;
+        background: transparent;
+        border: 0;
+        color: var(--text-secondary);
+        font: inherit;
+        font-size: 13px;
+        cursor: pointer;
+      }
+      .seg button[aria-pressed='true'] {
+        background: var(--surface-2);
+        color: var(--text-primary);
+      }
+      h1 {
+        font-size: 28px;
+        line-height: 1.2;
+        margin: 28px 0 6px;
+      }
+      .lede {
+        color: var(--text-secondary);
+        max-width: 70ch;
+        margin: 0 0 8px;
+      }
+      .rule {
+        display: flex;
+        gap: 10px;
+        align-items: flex-start;
+        margin: 16px 0 0;
+        padding: 12px 14px;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        background: var(--surface-1);
+        color: var(--text-secondary);
+        font-size: 13px;
+      }
+      .rule strong {
+        color: var(--text-primary);
+      }
+      h2 {
+        font-size: 13px;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--text-tertiary);
+        margin: 34px 0 10px;
+      }
+      .previews {
+        display: grid;
+        gap: 10px;
+      }
+      .preview {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 10px 14px;
+        background: var(--surface-1);
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        min-height: 60px;
+        overflow-x: auto;
+      }
+      .preview .label {
+        font-size: 11px;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--text-tertiary);
+        margin-right: 6px;
+        white-space: nowrap;
+      }
+      .preview .brand {
+        font-weight: 600;
+        letter-spacing: 0.08em;
+        margin-right: auto;
+        white-space: nowrap;
+      }
+      .preview .count {
+        color: var(--text-secondary);
+        font-size: 13px;
+        white-space: nowrap;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+        gap: 12px;
+      }
+      .card {
+        background: var(--surface-1);
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        padding: 14px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+      .card-head {
+        display: flex;
+        align-items: baseline;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+      .card h3 {
+        margin: 0;
+        font-size: 16px;
+        font-weight: 600;
+      }
+      .where {
+        color: var(--text-tertiary);
+        font-size: 12px;
+      }
+      .now {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        color: var(--text-tertiary);
+        font-size: 12px;
+      }
+      .ghost {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        min-height: 32px;
+        padding: 0 10px;
+        border: 1px dashed var(--line);
+        border-radius: 999px;
+        color: var(--text-secondary);
+        font-size: 12px;
+        font-style: italic;
+      }
+      .critical {
+        font-size: 11px;
+        color: var(--accent-text);
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        padding: 1px 8px;
+        white-space: nowrap;
+      }
+      .opts {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(92px, 1fr));
+        gap: 8px;
+      }
+      .opt {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: flex-start;
+        gap: 6px;
+        min-height: 96px;
+        padding: 10px 6px;
+        background: transparent;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        color: var(--text-secondary);
+        font: inherit;
+        font-size: 12px;
+        text-align: center;
+        cursor: pointer;
+      }
+      .opt:hover {
+        border-color: var(--accent);
+        color: var(--text-primary);
+      }
+      .opt[aria-pressed='true'] {
+        border-color: var(--accent-fill);
+        box-shadow: inset 0 0 0 1px var(--accent-fill);
+        background: color-mix(in srgb, var(--accent-fill) 14%, transparent);
+        color: var(--text-primary);
+      }
+      .opt .glyph {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 44px;
+        height: 44px;
+        border-radius: 10px;
+      }
+      .opt .paired {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        min-height: 32px;
+        padding: 0 10px;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        color: var(--text-primary);
+        font-size: 12px;
+        white-space: nowrap;
+      }
+      .opt .name {
+        font-weight: 600;
+        color: var(--text-primary);
+        font-size: 12px;
+      }
+      .opt .note {
+        color: var(--text-tertiary);
+        font-size: 11px;
+        line-height: 1.3;
+      }
+      .recline {
+        margin: 0;
+        font-size: 12px;
+        color: var(--text-tertiary);
+      }
+      .recline b {
+        color: var(--accent-text);
+        font-weight: 600;
+      }
+      .keep {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+        display: grid;
+        gap: 8px;
+      }
+      .keep li {
+        padding: 10px 14px;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        background: var(--surface-1);
+        color: var(--text-secondary);
+        font-size: 13px;
+      }
+      .keep b {
+        color: var(--text-primary);
+      }
+      .summary {
+        position: fixed;
+        inset: auto 0 0 0;
+        z-index: 20;
+        background: var(--surface-2);
+        border-top: 1px solid var(--line);
+        box-shadow: var(--shadow);
+      }
+      .summary .wrap {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        min-height: 68px;
+      }
+      .summary .picks {
+        color: var(--text-secondary);
+        font-size: 12px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        flex: 1;
+        min-width: 0;
+      }
+      .summary .picks b {
+        color: var(--text-primary);
+      }
+      .btn {
+        min-height: 44px;
+        padding: 0 16px;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        background: var(--accent-fill);
+        color: #fff;
+        font: inherit;
+        font-size: 13px;
+        font-weight: 600;
+        cursor: pointer;
+        white-space: nowrap;
+      }
+      .btn.secondary {
+        background: transparent;
+        color: var(--text-secondary);
+      }
+      .iconbtn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 44px;
+        min-height: 44px;
+        padding: 0 10px;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        background: transparent;
+        color: var(--text-secondary);
+        font: inherit;
+        font-size: 13px;
+      }
+      .iconbtn.plain {
+        border-color: transparent;
+        padding: 0 4px;
+      }
+      .iconbtn .txt {
+        margin-left: 6px;
+      }
+      .datefield {
+        flex: 1;
+        min-height: 44px;
+        display: flex;
+        align-items: center;
+        padding: 0 12px;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        background: var(--surface-2);
+        color: var(--text-primary);
+        font-variant-numeric: tabular-nums;
+        font-size: 14px;
+        max-width: 220px;
+      }
+      .sr {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip: rect(0 0 0 0);
+        white-space: nowrap;
+      }
+      .toast {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        padding: 8px 8px 8px 14px;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        background: var(--surface-2);
+        font-size: 13px;
+        color: var(--text-secondary);
+      }
+      @media (max-width: 560px) {
+        .grid {
+          grid-template-columns: 1fr;
+        }
+        .opts {
+          grid-template-columns: repeat(3, 1fr);
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          transition: none !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="bar">
+      <div class="wrap">
+        <span class="wordmark">TEMPO</span>
+        <div class="seg" role="group" aria-label="Preview theme">
+          <button type="button" data-theme-btn="dark" aria-pressed="true">Dark</button>
+          <button type="button" data-theme-btn="light" aria-pressed="false">Light</button>
+        </div>
+      </div>
+    </div>
+
+    <main class="wrap">
+      <h1>Button icon study</h1>
+      <p class="lede">
+        Every text-only button in TEMPO, with two or three icon candidates. Click an option and the
+        previews and your picks update. Nothing here ships until you pick.
+      </p>
+      <div class="rule">
+        <span>⚠</span>
+        <span>
+          <strong>Constraint from the feel contract (§3.6):</strong> icons always pair with text for
+          critical actions. So destructive or irreversible actions (Delete, Let go, Keep for
+          tomorrow) stay icon + label. Chrome actions (settings, day steps, close) can be icon-only
+          with an <code>aria-label</code>. <strong>44 × 44 pt</strong> minimum is kept everywhere.
+        </span>
+      </div>
+
+      <h2>Live previews</h2>
+      <div class="previews">
+        <div class="preview" aria-label="Header preview">
+          <span class="label">Header</span>
+          <strong class="brand">TEMPO</strong>
+          <span data-preview="close-day"></span>
+          <span data-preview="settings"></span>
+        </div>
+        <div class="preview" aria-label="Date navigation preview">
+          <span class="label">Date</span>
+          <span data-preview="day-step-prev"></span>
+          <span class="datefield">Sat, 8 Dec</span>
+          <span data-preview="today"></span>
+          <span data-preview="day-step-next"></span>
+        </div>
+        <div class="preview" aria-label="Tray preview">
+          <span class="label">Tray</span>
+          <span data-preview="tray-handle"></span>
+          <span class="count">3 to place</span>
+          <span data-preview="add-block"></span>
+        </div>
+        <div class="preview" aria-label="Task row preview">
+          <span class="label">Task</span>
+          <span class="count" style="flex: 1">Draft the launch email</span>
+          <span data-preview="place"></span>
+          <span data-preview="skip"></span>
+        </div>
+        <div class="preview" aria-label="Sheet footer preview">
+          <span class="label">Sheet</span>
+          <span data-preview="done"></span>
+          <span class="count">Nothing moves until midnight.</span>
+        </div>
+        <div class="preview" aria-label="Update toast preview">
+          <span class="label">Toast</span>
+          <span class="toast">New version ready. <span data-preview="reload"></span></span>
+        </div>
+      </div>
+
+      <div id="sections"></div>
+
+      <h2>Keep as text</h2>
+      <ul class="keep">
+        <li>
+          <b>Cancel</b> — an X reads as “close this sheet”, not “abandon my change”. Text is the
+          safer escape, especially next to a destructive primary.
+        </li>
+        <li>
+          <b>Save</b> — no icon says “commit this form”. A floppy disk is a dated metaphor; a check
+          means “done”, not “save”.
+        </li>
+        <li>
+          <b>Merge / Replace</b> — a destructive pair. Both stay words so the difference is never
+          carried by two similar arrows.
+        </li>
+        <li>
+          <b>12h / 24h</b> — the numbers are the content; an icon adds nothing.
+        </li>
+        <li>
+          <b>Duration chips</b> (15m, 30m, 45m…) — numbers again, and they need to stay scannable
+          as a row.
+        </li>
+        <li>
+          <b>Third-party notices, Geist licence</b> — document links, not actions.
+        </li>
+        <li>
+          <b>Later</b> (update toast) — rare and ambiguous as an icon; the toast already has a
+          clear Reload action.
+        </li>
+      </ul>
+    </main>
+
+    <div class="summary">
+      <div class="wrap">
+        <div class="picks" id="picks" aria-live="polite"></div>
+        <button type="button" class="btn secondary" id="reset">Reset</button>
+        <button type="button" class="btn" id="copy">Copy picks</button>
+      </div>
+    </div>
+
+    <script>
+      // ---------------------------------------------------------------- icons
+      // [type, ...args]: p = path d, c = circle, f = filled dot, r = rect
+      const ICONS = {
+        gear: [
+          [
+            'p',
+            'M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z',
+          ],
+          ['c', 12, 12, 3],
+        ],
+        sliders: [
+          ['p', 'M21 4h-7M10 4H3M21 12h-9M8 12H3M21 20h-5M12 20H3'],
+          ['p', 'M14 2v4M8 10v4M16 18v4'],
+        ],
+        cog: () => {
+          const parts = [['c', 12, 12, 4.2]];
+          for (let i = 0; i < 8; i += 1) {
+            const a = (i * Math.PI) / 4;
+            parts.push([
+              'p',
+              `M${(12 + Math.cos(a) * 6.2).toFixed(2)} ${(12 + Math.sin(a) * 6.2).toFixed(2)}L${(
+                12 +
+                Math.cos(a) * 8.6
+              ).toFixed(2)} ${(12 + Math.sin(a) * 8.6).toFixed(2)}`,
+            ]);
+          }
+          return parts;
+        },
+        moon: [['p', 'M20.5 14.2A8.2 8.2 0 1 1 9.8 3.5a6.6 6.6 0 0 0 10.7 10.7z']],
+        sunset: [
+          ['p', 'M4 19h16'],
+          ['p', 'M7.5 19a4.5 4.5 0 0 1 9 0'],
+          ['p', 'M12 12.5V8.5M5.6 13.6 7 15M18.4 13.6 17 15'],
+        ],
+        checkCircle: [['c', 12, 12, 9], ['p', 'm8.3 12.2 2.6 2.6 4.8-5.2']],
+        calendarDot: [
+          ['r', 4, 5, 16, 15, 3],
+          ['p', 'M8 3v4M16 3v4M4 9.5h16'],
+          ['f', 12, 14.5, 1.6],
+        ],
+        calendarCheck: [
+          ['r', 4, 5, 16, 15, 3],
+          ['p', 'M8 3v4M16 3v4M4 9.5h16'],
+          ['p', 'm9.3 14.3 2 2 3.6-4'],
+        ],
+        calendarPlus: [
+          ['r', 4, 5, 16, 15, 3],
+          ['p', 'M8 3v4M16 3v4M4 9.5h16'],
+          ['p', 'M12 12.4v4.2M9.9 14.5h4.2'],
+        ],
+        target: [['c', 12, 12, 8.5], ['c', 12, 12, 3.6], ['p', 'M12 1.8v3M12 19.2v3M1.8 12h3M19.2 12h3']],
+        chevronLeft: [['p', 'm14.5 6-6 6 6 6']],
+        chevronRight: [['p', 'm9.5 6 6 6-6 6']],
+        arrowLeft: [['p', 'M19 12H5'], ['p', 'm11 6-6 6 6 6']],
+        arrowRight: [['p', 'M5 12h14'], ['p', 'm13 6 6 6-6 6']],
+        caretLeft: [['p', 'M14.5 5.5 7.5 12l7 6.5z']],
+        caretRight: [['p', 'M9.5 5.5 16.5 12l-7 6.5z']],
+        chevronUp: [['p', 'm6 14.5 6-6 6 6']],
+        chevronDown: [['p', 'm6 9.5 6 6 6-6']],
+        chevronsUpDown: [['p', 'm8 9 4-4 4 4'], ['p', 'm8 15 4 4 4-4']],
+        panelBottom: [['r', 3, 4, 18, 16, 3], ['p', 'M3 14.5h18']],
+        plus: [['p', 'M12 5v14M5 12h14']],
+        plusSquare: [['r', 3, 3, 18, 18, 4], ['p', 'M12 8.5v7M8.5 12h7']],
+        plusCircle: [['c', 12, 12, 9], ['p', 'M12 8.2v7.6M8.2 12h7.6']],
+        cornerDownLeft: [['p', 'M20 5v5.5a3 3 0 0 1-3 3H5'], ['p', 'm9 9.5-4 4 4 4']],
+        arrowDownToLine: [['p', 'M12 4v11'], ['p', 'm7.5 10.5 4.5 4.5 4.5-4.5'], ['p', 'M5 19.5h14']],
+        arrowRightCircle: [['c', 12, 12, 8.5], ['p', 'M8 12h7'], ['p', 'm12 8.5 3.5 3.5-3.5 3.5']],
+        skipForward: [['p', 'M6 5.5 15 12l-9 6.5z'], ['p', 'M18.5 5v14']],
+        arrowRightFromLine: [['p', 'M4 5.5v13'], ['p', 'M8 12h11'], ['p', 'm14 7 5 5-5 5']],
+        x: [['p', 'M6 6l12 12M18 6 6 18']],
+        xCircle: [['c', 12, 12, 9], ['p', 'm9 9 6 6M15 9l-6 6']],
+        check: [['p', 'm5 12.5 4.5 4.5L19 7']],
+        rotateCcw: [['p', 'M3.5 12a8.5 8.5 0 1 0 2.8-6.3'], ['p', 'M3 4v5h5']],
+        rotateCw: [['p', 'M20.5 12a8.5 8.5 0 1 1-2.8-6.3'], ['p', 'M21 4v5h-5']],
+        arrowUturnLeft: [['p', 'M9 14 4 9l5-5'], ['p', 'M4 9h9a6 6 0 0 1 0 12h-2']],
+        trash: [
+          ['p', 'M4 7h16'],
+          ['p', 'M9.5 7V4.5h5V7'],
+          ['p', 'M6.5 7 7.5 20h9l1-13'],
+          ['p', 'M10 11v5.5M14 11v5.5'],
+        ],
+        sunrise: [
+          ['p', 'M4 19.5h16'],
+          ['p', 'M7.5 19.5a4.5 4.5 0 0 1 9 0'],
+          ['p', 'M12 3v5'],
+          ['p', 'm9.5 5.5 2.5-2.5 2.5 2.5'],
+        ],
+        arrowRightToLine: [['p', 'M5 12h11'], ['p', 'm11 6.5 5 5.5-5 5.5'], ['p', 'M20 5.5v13']],
+        archive: [
+          ['r', 3.5, 4, 17, 4.5, 1.5],
+          ['p', 'M5.5 8.5V19a1.5 1.5 0 0 0 1.5 1.5h10a1.5 1.5 0 0 0 1.5-1.5V8.5'],
+          ['p', 'M10 13h4'],
+        ],
+        pencil: [['p', 'M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16z'], ['p', 'm13.5 6.5 4 4']],
+        pencilSquare: [['r', 4, 4, 16, 16, 3.5], ['p', 'M9 15h2.2l5.3-5.3-2.2-2.2L9 12.8z']],
+        database: [
+          ['c', 12, 6, 7],
+          ['p', 'M5 6v6c0 1.7 3.1 3 7 3s7-1.3 7-3V6'],
+          ['p', 'M5 12v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6'],
+        ],
+        hardDrive: [['r', 3, 4, 18, 9, 2], ['p', 'M3 13h18'], ['c', 17, 17.5, 1.2], ['p', 'M7 17.5h4']],
+        upload: [['p', 'M12 20V8'], ['p', 'm7 12.5 5-5 5 5'], ['p', 'M5 4.5h14']],
+        download: [['p', 'M12 4v12'], ['p', 'm7 11.5 5 5 5-5'], ['p', 'M5 19.5h14']],
+        arrowUpFromLine: [['p', 'M12 20V9'], ['p', 'm7 13.5 5-5 5 5'], ['p', 'M5 4.5h14']],
+        fileUp: [
+          ['p', 'M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z'],
+          ['p', 'M14 3v5h5'],
+          ['p', 'M12 17v-5'],
+          ['p', 'm9.5 14.5 2.5-2.5 2.5 2.5'],
+        ],
+        fileDown: [
+          ['p', 'M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z'],
+          ['p', 'M14 3v5h5'],
+          ['p', 'M12 12v5'],
+          ['p', 'm9.5 14.5 2.5 2.5 2.5-2.5'],
+        ],
+        calendarUp: [
+          ['r', 4, 5, 16, 15, 3],
+          ['p', 'M8 3v4M16 3v4M4 9.5h16'],
+          ['p', 'M12 17.5v-4'],
+          ['p', 'm10 15.5 2-2 2 2'],
+        ],
+        refreshCw: [['p', 'M20.5 12a8.5 8.5 0 1 1-2.5-6'], ['p', 'M20.5 3.5V9H15']],
+        clock: [['c', 12, 12, 8.5], ['p', 'M12 7.5V12l3 2']],
+        monitor: [['r', 3, 4, 18, 12, 2], ['p', 'M9 20h6M12 16v4']],
+        sun: [
+          ['c', 12, 12, 4],
+          ['p', 'M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.2 5.2l1.4 1.4M17.4 17.4l1.4 1.4M18.8 5.2l-1.4 1.4M6.6 17.4l-1.4 1.4'],
+        ],
+        task: [['p', 'M5 7h14M5 12h14M5 17h9']],
+        focus: [['c', 12, 12, 7], ['f', 12, 12, 2.5]],
+        routine: [
+          ['p', 'M6 8a6 6 0 0 1 10.5-2M18 16a6 6 0 0 1-10.5 2M17 4v4h-4M7 20v-4h4'],
+        ],
+        break: [['p', 'M8 5h8v5a4 4 0 0 1-8 0V5ZM12 17v3M9 20h6']],
+      };
+
+      const render = ([type, ...a]) => {
+        if (type === 'p') return '<path d="' + a[0] + '" />';
+        if (type === 'c') return '<circle cx="' + a[0] + '" cy="' + a[1] + '" r="' + a[2] + '" />';
+        if (type === 'f')
+          return (
+            '<circle cx="' + a[0] + '" cy="' + a[1] + '" r="' + a[2] + '" fill="currentColor" stroke="none" />'
+          );
+        if (type === 'r')
+          return (
+            '<rect x="' +
+            a[0] +
+            '" y="' +
+            a[1] +
+            '" width="' +
+            a[2] +
+            '" height="' +
+            a[3] +
+            '" rx="' +
+            a[4] +
+            '" />'
+          );
+        return '';
+      };
+
+      const svg = (name, size = 22) => {
+        const def = ICONS[name];
+        if (!def) return '';
+        const parts = typeof def === 'function' ? def() : def;
+        return (
+          '<svg viewBox="0 0 24 24" width="' +
+          size +
+          '" height="' +
+          size +
+          '" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' +
+          parts.map(render).join('') +
+          '</svg>'
+        );
+      };
+
+      // ------------------------------------------------------------ decisions
+      const DECISIONS = [
+        {
+          group: 'Header',
+          id: 'settings',
+          title: 'Settings',
+          where: 'Header, top right',
+          current: 'Settings',
+          options: [
+            { icon: 'gear', name: 'Gear', note: 'Universal. Strongest recognition.' },
+            { icon: 'sliders', name: 'Sliders', note: 'Means “controls”, reads slower.' },
+            { icon: 'cog', name: 'Cog', note: 'Lighter gear, softer at 18 px.' },
+          ],
+        },
+        {
+          group: 'Header',
+          id: 'close-day',
+          title: 'Close day',
+          where: 'Header, only when the day can close',
+          current: 'Close day',
+          options: [
+            { icon: 'moon', name: 'Moon', note: 'End of day. Pairs with the dark theme.' },
+            { icon: 'sunset', name: 'Sunset', note: 'More literal, busier at 18 px.' },
+            { icon: 'checkCircle', name: 'Check', note: 'Reads as “done”, not “close the day”.' },
+          ],
+        },
+        {
+          group: 'Date',
+          id: 'today',
+          title: 'Today',
+          where: 'Date nav, right of the date field',
+          current: 'Today',
+          options: [
+            { icon: 'calendarDot', name: 'Calendar dot', note: '“Jump to the marked day”.' },
+            { icon: 'calendarCheck', name: 'Calendar check', note: 'Reads as “day complete”.' },
+            { icon: 'target', name: 'Target', note: 'Abstract; says “focus”, not “today”.' },
+          ],
+        },
+        {
+          group: 'Date',
+          id: 'day-step',
+          title: 'Previous / next day',
+          where: 'Date nav, both ends',
+          current: '‹ ›',
+          options: [
+            { icon: 'chevronLeft', icon2: 'chevronRight', name: 'Chevron', note: 'The iOS date-picker convention.' },
+            { icon: 'arrowLeft', icon2: 'arrowRight', name: 'Arrow', note: 'Heavier; competes with text arrows.' },
+            { icon: 'caretLeft', icon2: 'caretRight', name: 'Caret', note: 'The current glyph, drawn as an icon.' },
+          ],
+        },
+        {
+          group: 'Tray',
+          id: 'tray-handle',
+          title: 'Plan / Collapse',
+          where: 'Tray handle, left',
+          current: 'Plan · Collapse',
+          options: [
+            { icon: 'chevronUp', name: 'Chevron', note: 'Rotates on open. Keeps the count readable.' },
+            { icon: 'panelBottom', name: 'Panel', note: 'Says “bottom sheet”, not “expand”.' },
+            { icon: 'chevronsUpDown', name: 'Double', note: 'Unambiguous toggle, slightly noisy.' },
+          ],
+        },
+        {
+          group: 'Tray',
+          id: 'add-block',
+          title: 'Add block',
+          where: 'Tray top row, right',
+          current: 'Add block',
+          options: [
+            { icon: 'plus', name: 'Plus', note: 'Direct and familiar.' },
+            { icon: 'plusSquare', name: 'Plus box', note: 'Feels like “new document”.' },
+            { icon: 'calendarPlus', name: 'Calendar +', note: 'Says “place on the timeline”.' },
+          ],
+        },
+        {
+          group: 'Tray',
+          id: 'brain-add',
+          title: 'Add (brain dump)',
+          where: 'Brain dump input, right',
+          current: 'Add',
+          options: [
+            { icon: 'arrowRight', name: 'Arrow', note: '“Send it to the list”. Keys map to Enter.' },
+            { icon: 'cornerDownLeft', name: 'Corner', note: 'Enter-key metaphor, familiar to desktop users.' },
+            { icon: 'plus', name: 'Plus', note: 'Consistent with Add block, but two pluses compete.' },
+          ],
+        },
+        {
+          group: 'Tray',
+          id: 'place',
+          title: 'Place',
+          where: 'Task and routine rows',
+          current: 'Place',
+          options: [
+            { icon: 'calendarPlus', name: 'Calendar +', note: '“Put it on the day”. Most direct.' },
+            { icon: 'arrowDownToLine', name: 'Drop', note: 'Landing on the timeline. Invented meaning.' },
+            { icon: 'arrowRightCircle', name: 'Arrow circle', note: '“Send”, direction unclear.' },
+          ],
+        },
+        {
+          group: 'Tray',
+          id: 'skip',
+          title: 'Skip',
+          where: 'Routine rows, only today',
+          current: 'Skip',
+          options: [
+            { icon: 'skipForward', name: 'Skip', note: 'Media-skip. Clear “not today”.' },
+            { icon: 'x', name: 'X', note: 'Reads as delete the routine.' },
+            { icon: 'arrowRightFromLine', name: 'Pass', note: '“Move past”, weaker than skip.' },
+          ],
+        },
+        {
+          group: 'Sheet',
+          id: 'sheet-close',
+          title: 'Close sheet',
+          where: 'Every sheet, top right',
+          current: '×',
+          options: [
+            { icon: 'x', name: 'X', note: 'The standard. Keep the 44 pt target.' },
+            { icon: 'chevronDown', name: 'Chevron', note: 'Sheet metaphor, but hides “dismiss”.' },
+            { icon: 'xCircle', name: 'X circle', note: 'Adds a ring the other buttons do not have.' },
+          ],
+        },
+        {
+          group: 'Sheet',
+          id: 'done',
+          title: 'Done',
+          where: 'Sheet footer',
+          current: 'Done',
+          critical: true,
+          options: [
+            { icon: 'check', name: 'Check + Done', note: 'Quiet confirmation; keeps the word.' },
+            { icon: 'checkCircle', name: 'Circle + Done', note: 'Reads as a success state, not a button.' },
+          ],
+        },
+        {
+          group: 'Block',
+          id: 'complete',
+          title: 'Complete',
+          where: 'Block sheet',
+          current: 'Complete',
+          critical: true,
+          options: [
+            { icon: 'checkCircle', name: 'Circle + Complete', note: 'Completion is the meaning.' },
+            { icon: 'check', name: 'Check + Complete', note: 'Lighter; same as Done above.' },
+          ],
+        },
+        {
+          group: 'Block',
+          id: 'reopen',
+          title: 'Reopen',
+          where: 'Block sheet, after completion',
+          current: 'Reopen',
+          critical: true,
+          options: [
+            { icon: 'rotateCcw', name: 'Undo + Reopen', note: '“Put it back”, reversible.' },
+            { icon: 'arrowUturnLeft', name: 'U-turn + Reopen', note: 'Softer, less “refresh”.' },
+          ],
+        },
+        {
+          group: 'Block',
+          id: 'delete',
+          title: 'Delete / Delete block / Delete routine',
+          where: 'Block sheet, routine editor',
+          current: 'Delete…',
+          critical: true,
+          options: [
+            { icon: 'trash', name: 'Trash + word', note: 'Unambiguous, and the word names the scope.' },
+            { icon: 'xCircle', name: 'X + word', note: 'Reads as “close”, not “remove”.' },
+          ],
+        },
+        {
+          group: 'Block',
+          id: 'keep-tomorrow',
+          title: 'Keep for tomorrow',
+          where: 'Close the day sheet',
+          current: 'Keep for tomorrow',
+          critical: true,
+          options: [
+            { icon: 'sunrise', name: 'Sunrise + word', note: 'Tomorrow, quietly. Fits carry-over.' },
+            { icon: 'arrowRightToLine', name: 'Move + word', note: 'Direction without a time meaning.' },
+          ],
+        },
+        {
+          group: 'Block',
+          id: 'let-go',
+          title: 'Let go / Archive task',
+          where: 'Close the day sheet, confirm',
+          current: 'Let go · Archive task',
+          critical: true,
+          options: [
+            { icon: 'archive', name: 'Archive + word', note: 'Says “kept, not deleted”. Matches the action.' },
+            { icon: 'trash', name: 'Trash + word', note: 'Contradicts “archived”, which is recoverable.' },
+          ],
+        },
+        {
+          group: 'Block',
+          id: 'edit-routine',
+          title: 'Edit routine',
+          where: 'Settings, routine rows',
+          current: 'Edit {name}',
+          options: [
+            { icon: 'pencil', name: 'Pencil', note: 'The edit convention. Keep the name in aria-label.' },
+            { icon: 'pencilSquare', name: 'Pencil box', note: 'Adds a frame; heavier row.' },
+          ],
+        },
+        {
+          group: 'Data',
+          id: 'data-backup',
+          title: 'Data and backup',
+          where: 'Settings, Data section',
+          current: 'Data and backup',
+          options: [
+            { icon: 'database', name: 'Database', note: 'Stored locally; matches the copy.' },
+            { icon: 'archive', name: 'Archive', note: 'Reads as “old things”, not live data.' },
+            { icon: 'hardDrive', name: 'Drive', note: 'Says “device”, not “backup”.' },
+          ],
+        },
+        {
+          group: 'Data',
+          id: 'export-import',
+          title: 'Export / Import',
+          where: 'Data sheet',
+          current: 'Plain JSON · Encrypted JSON · Import',
+          options: [
+            { icon: 'upload', icon2: 'download', name: 'Upload / download', note: 'File-out and file-in. The clearest pair.' },
+            { icon: 'fileUp', icon2: 'fileDown', name: 'File arrows', note: 'More literal, busier at 16 px.' },
+            { icon: 'arrowUpFromLine', icon2: 'arrowDownToLine', name: 'Lines', note: 'Abstract; easily read as sort order.' },
+          ],
+        },
+        {
+          group: 'Data',
+          id: 'export-ics',
+          title: 'Export .ics',
+          where: 'Settings and Data sheet',
+          current: 'Export .ics',
+          options: [
+            { icon: 'calendarUp', name: 'Calendar up', note: 'Calendar + leaving the app.' },
+            { icon: 'calendarPlus', name: 'Calendar +', note: 'Reads as “add to calendar”, which is true.' },
+          ],
+        },
+        {
+          group: 'Update',
+          id: 'reload',
+          title: 'Reload',
+          where: 'Update toast',
+          current: 'Reload',
+          critical: true,
+          options: [
+            { icon: 'refreshCw', name: 'Refresh + Reload', note: '“Get the new version”.' },
+            { icon: 'rotateCw', name: 'Rotate + Reload', note: 'Nearly identical; pick one and reuse.' },
+          ],
+        },
+        {
+          group: 'Choice',
+          id: 'theme',
+          title: 'Theme switch',
+          where: 'Settings, Theme',
+          current: 'System · Dark · Light',
+          options: [
+            { icon: 'monitor', icon2: 'moon', ico3: 'sun', name: 'Icon + word', note: 'Best of both; three states stay named.' },
+            { icon: 'monitor', name: 'Icon only', note: 'Compact, but “System” is hard to draw.' },
+            { icon: 'sun', name: 'Word only', note: 'Today’s state. Zero ambiguity.' },
+          ],
+        },
+        {
+          group: 'Choice',
+          id: 'block-type',
+          title: 'Block type tabs',
+          where: 'Add block sheet',
+          current: 'Task · Focus · Routine · Break',
+          options: [
+            { icon: 'task', name: 'Icon + word', note: 'Type icons already exist in the sprite.' },
+            { icon: 'focus', name: 'Icon only', note: 'Risky: focus vs break is a subtle shape.' },
+          ],
+        },
+      ];
+
+      const KEY = 'tempo-icon-study';
+      const defaults = () => Object.fromEntries(DECISIONS.map((d) => [d.id, 0]));
+      let picks = defaults();
+      try {
+        const stored = JSON.parse(localStorage.getItem(KEY) || 'null');
+        if (stored && typeof stored === 'object') picks = { ...picks, ...stored };
+      } catch {
+        /* ignore a corrupt draft */
+      }
+
+      const pair = (d, o) => {
+        if (o.icon2) {
+          return (
+            '<span class="paired">' +
+            svg(o.icon, 16) +
+            svg(o.icon2, 16) +
+            (o.ico3 ? svg(o.ico3, 16) : '') +
+            '</span>'
+          );
+        }
+        if (d.critical) {
+          return '<span class="paired">' + svg(o.icon, 16) + (d.current || '') + '</span>';
+        }
+        return '<span class="glyph">' + svg(o.icon, 24) + '</span>';
+      };
+
+      const card = (d) => {
+        const chosen = picks[d.id] ?? 0;
+        const options = d.options
+          .map(
+            (o, i) =>
+              '<button type="button" class="opt" data-id="' +
+              d.id +
+              '" data-opt="' +
+              i +
+              '" aria-pressed="' +
+              (i === chosen) +
+              '">' +
+              pair(d, o) +
+              '<span class="name">' +
+              o.name +
+              '</span><span class="note">' +
+              o.note +
+              '</span></button>',
+          )
+          .join('');
+        return (
+          '<article class="card"><div class="card-head"><h3>' +
+          d.title +
+          '</h3><span class="where">' +
+          d.where +
+          '</span>' +
+          (d.critical ? '<span class="critical">icon + text</span>' : '') +
+          '</div><div class="now">Now: <span class="ghost">' +
+          d.current +
+          '</span></div><div class="opts">' +
+          options +
+          '</div><p class="recline">Recommended: <b>' +
+          d.options[0].name +
+          '</b> — ' +
+          d.options[0].note +
+          '</p></article>'
+        );
+      };
+
+      const groups = [...new Set(DECISIONS.map((d) => d.group))];
+      document.getElementById('sections').innerHTML = groups
+        .map(
+          (g) =>
+            '<h2>' +
+            g +
+            '</h2><div class="grid">' +
+            DECISIONS.filter((d) => d.group === g)
+              .map(card)
+              .join('') +
+            '</div>',
+        )
+        .join('');
+
+      // -------------------------------------------------------------- preview
+      const chosen = (id) => {
+        const d = DECISIONS.find((x) => x.id === id);
+        return d.options[picks[id] ?? 0];
+      };
+
+      const label = (id) => DECISIONS.find((x) => x.id === id).title.split(' / ')[0];
+
+      const paint = (slotId, icon, text, aria) => {
+        document.querySelectorAll('[data-preview="' + slotId + '"]').forEach((slot) => {
+          slot.innerHTML =
+            '<button type="button" class="iconbtn' +
+            (text ? '' : ' plain') +
+            '" aria-label="' +
+            aria +
+            '" title="' +
+            aria +
+            '">' +
+            svg(icon, 20) +
+            (text ? '<span class="txt">' + text + '</span>' : '') +
+            '</button>';
+        });
+      };
+
+      const paintPreviews = () => {
+        const s = chosen('settings');
+        paint('settings', s.icon, '', label('settings'));
+
+        const cd = chosen('close-day');
+        paint('close-day', cd.icon, '', label('close-day'));
+
+        const t = chosen('today');
+        paint('today', t.icon, '', label('today'));
+
+        const step = chosen('day-step');
+        paint('day-step-prev', step.icon, '', 'Previous day');
+        paint('day-step-next', step.icon2, '', 'Next day');
+
+        const handle = chosen('tray-handle');
+        paint('tray-handle', handle.icon, '', 'Plan');
+
+        const add = chosen('add-block');
+        paint('add-block', add.icon, '', label('add-block'));
+
+        const place = chosen('place');
+        paint('place', place.icon, '', label('place'));
+
+        const skip = chosen('skip');
+        paint('skip', skip.icon, '', label('skip'));
+
+        const done = chosen('done');
+        paint('done', done.icon, 'Done', 'Done');
+
+        const reload = chosen('reload');
+        paint('reload', reload.icon, 'Reload', 'Reload');
+      };
+
+      const summary = () => {
+        const byGroup = groups
+          .map((g) => {
+            const rows = DECISIONS.filter((d) => d.group === g)
+              .map((d) => d.id + '=' + chosen(d.id).name)
+              .join(', ');
+            return g + ': ' + rows;
+          })
+          .join(' · ');
+        document.getElementById('picks').innerHTML =
+          '<b>' +
+          DECISIONS.length +
+          ' choices</b> — ' +
+          byGroup.replace(/</g, '&lt;');
+      };
+
+      document.getElementById('sections').addEventListener('click', (event) => {
+        const button = event.target.closest('.opt');
+        if (!button) return;
+        picks[button.dataset.id] = Number(button.dataset.opt);
+        localStorage.setItem(KEY, JSON.stringify(picks));
+        document
+          .querySelectorAll('.opt[data-id="' + button.dataset.id + '"]')
+          .forEach((b) => b.setAttribute('aria-pressed', String(b === button)));
+        paintPreviews();
+        summary();
+      });
+
+      document.getElementById('reset').addEventListener('click', () => {
+        picks = defaults();
+        localStorage.removeItem(KEY);
+        document.querySelectorAll('.opt').forEach((b) => {
+          b.setAttribute('aria-pressed', String(b.dataset.opt === '0'));
+        });
+        paintPreviews();
+        summary();
+      });
+
+      document.getElementById('copy').addEventListener('click', async () => {
+        const text =
+          'Icon picks\n' +
+          groups
+            .map((g) =>
+              g +
+              '\n' +
+              DECISIONS.filter((d) => d.group === g)
+                .map((d) => '  ' + d.title + ': ' + chosen(d.id).name)
+                .join('\n'),
+            )
+            .join('\n');
+        try {
+          await navigator.clipboard.writeText(text);
+          document.getElementById('copy').textContent = 'Copied';
+        } catch {
+          const area = document.createElement('textarea');
+          area.value = text;
+          document.body.appendChild(area);
+          area.select();
+          document.execCommand('copy');
+          area.remove();
+          document.getElementById('copy').textContent = 'Copied';
+        }
+        setTimeout(() => {
+          document.getElementById('copy').textContent = 'Copy picks';
+        }, 1600);
+      });
+
+      document.querySelectorAll('[data-theme-btn]').forEach((button) => {
+        button.addEventListener('click', () => {
+          const theme = button.dataset.themeBtn;
+          document.documentElement.dataset.theme = theme;
+          document.querySelectorAll('[data-theme-btn]').forEach((b) => {
+            b.setAttribute('aria-pressed', String(b === button));
+          });
+        });
+      });
+
+      paintPreviews();
+      summary();
+    </script>
+  </body>
+</html>

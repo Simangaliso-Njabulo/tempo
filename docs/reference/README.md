@@ -28,6 +28,7 @@ Do not silently choose a lower layer over a higher one. If a platform limitation
 | What to read before changing a specific area | [Source map](source-map.md) |
 | iOS, Safari, install, offline, storage | [PWA and iOS notes](pwa.md) |
 | Interaction, accessibility, visual craft | [UI/UX and accessibility notes](ui-ux.md) |
+| Gestures, motion, mobile-native craft | [Design-engineering craft notes](design-engineering.md) |
 | AI loop, risk, automation, evaluation | [AI development notes](ai-development.md) |
 | Security standards, threat model, controls, waivers | [Security reference](security.md) |
 | Framework, data, testing, bundle budget | [Stack notes](stack.md) |
@@ -64,6 +65,7 @@ Do not silently choose a lower layer over a higher one. If a platform limitation
 - [The A11y Project checklist](https://www.a11yproject.com/checklist/).
 - [Inclusive Design Principles](https://inclusive-design-principles.org/).
 - [web.dev — Interaction to Next Paint](https://web.dev/articles/inp) and [Optimize INP](https://web.dev/articles/optimize-inp).
+- [Design-engineering craft notes](design-engineering.md) — which of [Emil Kowalski’s skills](https://github.com/emilkowalski/skills) TEMPO uses (gestures, mobile-native, animation performance, Apple design) and what it rejects (libraries, decorative motion, haptics). Advisory only; the feeling contract and decision log win.
 
 ### AI development and automation
 

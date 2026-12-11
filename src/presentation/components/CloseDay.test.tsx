@@ -109,3 +109,20 @@ it('settles quietly when everything is done', () => {
   render(<CloseDay {...props({ blocks: [doneTask, doneFocus] })} />);
   expect(screen.getByText('Everything is settled. Close the day.')).toBeInTheDocument();
 });
+
+it('pairs the close-out actions with icons but keeps their words', () => {
+  render(<CloseDay {...props()} />);
+
+  const draft = screen.getByText('Draft').closest('article');
+  expect(draft).not.toBeNull();
+  if (!draft) return;
+
+  for (const name of ['Keep for tomorrow', 'Let go']) {
+    const button = within(draft).getByRole('button', { name });
+    expect(button.querySelector('svg')).not.toBeNull();
+    expect(button).toHaveTextContent(name);
+  }
+
+  expect(screen.queryByRole('button', { name: 'Done' })).not.toBeInTheDocument();
+  expect(screen.getByText('Nothing moves until midnight.')).toBeInTheDocument();
+});

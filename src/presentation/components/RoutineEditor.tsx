@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from 'react';
 import type { Routine, RoutineKind } from '../../domain/entities/routine';
 import { formatDuration, parseTimeInput, toTimeInput } from '../utils/format-time';
+import { Icon } from './Icon';
 import { Sheet } from './Sheet';
 import styles from './Sheet.module.css';
 
@@ -222,6 +223,7 @@ function RoutineEditorOpen({
             </button>
             {routine ? (
               <button type="button" className={styles.danger} onClick={() => setConfirming(true)}>
+                <Icon name="trash" size={18} />
                 Delete
               </button>
             ) : null}
@@ -236,6 +238,7 @@ function RoutineEditorOpen({
         footer={
           <>
             <button type="button" className={styles.danger} onClick={() => void remove()} disabled={saving}>
+              <Icon name="trash" size={18} />
               Delete routine
             </button>
             <button type="button" className={styles.quiet} onClick={() => setConfirming(false)}>

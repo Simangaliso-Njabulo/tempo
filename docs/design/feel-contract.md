@@ -245,6 +245,7 @@ Rules:
 - 24 px grid, 1.75 px stroke, round caps, no filled icons except the active state.
 - Inline SVG sprite; no icon font.
 - Icons always pair with text for critical actions.
+- Navigation and utility controls may be icon-only when each keeps a 44 pt target, an accessible name, and a tooltip. Destructive or irreversible actions always keep the word.
 - No emoji in the UI. Emoji break the visual system and render inconsistently.
 - Brand motif: the “tempo dot” — a 4 px violet dot on a 2 px vertical line. Used in the now line, the wordmark, and the empty state.
 
@@ -335,7 +336,7 @@ Why: this honors “auto-reflow” without surprising the user or silently rewri
 
 - One sheet at a time. No nested sheets.
 - Detents: 60% and 90%. Drag handle only; content scrolls independently.
-- Scrim tap dismisses only when there are no unsaved changes. Edits autosave as drafts; “Done” commits.
+- Scrim tap dismisses only when there are no unsaved changes. Edits apply immediately and are undoable, so the sticky header X is the only dismiss; a footer appears only when it holds a real action (Add block's primary, a destructive confirmation's safe escape).
 - Focus trap; Escape and the iOS back gesture close; focus returns to the trigger.
 - Native `<input type="time">` for time selection; no custom wheel picker.
 - Keyboard-aware: the sheet lifts above `visualViewport`; focused inputs scroll into view; 17 px input text.

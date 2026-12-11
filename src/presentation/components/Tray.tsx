@@ -155,12 +155,20 @@ export function Tray({
           onClick={() => setExpanded((value) => !value)}
           aria-expanded={expanded}
           aria-controls="tray-panel"
+          aria-label={expanded ? 'Collapse' : 'Plan'}
+          title={expanded ? 'Collapse' : 'Plan'}
         >
-          {expanded ? 'Collapse' : 'Plan'}
+          <Icon name="chevron-up" size={20} className={expanded ? styles.flipped : undefined} />
         </button>
         <span className={styles.count}>{inbox.length} to place</span>
-        <button type="button" className={styles.planButton} onClick={onOpenPlan}>
-          Add block
+        <button
+          type="button"
+          className={styles.planButton}
+          onClick={onOpenPlan}
+          aria-label="Add block"
+          title="Add block"
+        >
+          <Icon name="plus" size={20} />
         </button>
       </div>
 
@@ -177,8 +185,8 @@ export function Tray({
           enterKeyHint="done"
           maxLength={200}
         />
-        <button type="submit" disabled={!title.trim() || submitting}>
-          Add
+        <button type="submit" disabled={!title.trim() || submitting} aria-label="Add" title="Add">
+          <Icon name="arrow-right" size={20} />
         </button>
       </form>
       {error ? (
@@ -212,8 +220,9 @@ export function Tray({
                 className={styles.place}
                 onClick={() => onPlaceTask(task)}
                 aria-label={`Place ${task.title}`}
+                title={`Place ${task.title}`}
               >
-                Place
+                <Icon name="calendar-plus" size={18} />
               </button>
             </div>
           ))}
@@ -232,16 +241,23 @@ export function Tray({
                   {formatTime(routine.preferredStartMin, timeFormat)} · {formatDuration(routine.durationMin)}
                 </span>
               </button>
-              <button type="button" className={styles.place} onClick={() => onPlaceRoutine(routine)}>
-                Place
+              <button
+                type="button"
+                className={styles.place}
+                onClick={() => onPlaceRoutine(routine)}
+                aria-label="Place"
+                title="Place"
+              >
+                <Icon name="calendar-plus" size={18} />
               </button>
               <button
                 type="button"
                 className={styles.skip}
                 onClick={() => onSkipRoutine(routine)}
                 aria-label={`Skip ${routine.title}`}
+                title={`Skip ${routine.title}`}
               >
-                Skip
+                <Icon name="skip-forward" size={18} />
               </button>
             </div>
           ))}

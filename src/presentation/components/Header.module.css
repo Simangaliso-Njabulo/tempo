@@ -8,9 +8,22 @@
 .brand {
   margin-right: auto;
   font-family: var(--tempo-font-display);
-  font-size: var(--tempo-font-size-title);
-  font-weight: 600;
-  letter-spacing: 0.08em;
+  font-size: 0.75rem;
+  font-weight: 650;
+  letter-spacing: 0.18em;
+  line-height: 1;
+}
+
+/* The 3 px tempo dot is the only ornament on the wordmark. */
+.brand::after {
+  content: '';
+  display: inline-block;
+  width: 3px;
+  height: 3px;
+  margin-left: 2px;
+  border-radius: 50%;
+  background: var(--tempo-color-accent-brand);
+  vertical-align: 0.15em;
 }
 
 .actions {
@@ -20,17 +33,29 @@
 }
 
 .action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--tempo-space-2);
+  min-width: var(--tempo-hit-target);
   min-height: var(--tempo-hit-target);
-  padding: 0 var(--tempo-space-3);
-  border: 1px solid var(--tempo-color-line);
-  border-radius: var(--tempo-radius-pill);
+  padding: 0;
+  border: 0;
+  border-radius: var(--tempo-radius-md);
   background: transparent;
   color: var(--tempo-color-text-secondary);
   font-size: var(--tempo-font-size-footnote);
+  transition:
+    background-color var(--tempo-motion-fast) var(--tempo-motion-ease),
+    color var(--tempo-motion-fast) var(--tempo-motion-ease);
 }
 
 .action:hover,
 .action:focus-visible {
+  background: var(--tempo-color-surface-2);
   color: var(--tempo-color-text-primary);
-  border-color: var(--tempo-color-accent-brand);
+}
+
+.action:active {
+  background: var(--tempo-color-line);
 }

@@ -155,3 +155,20 @@ it('renders nothing while closed', () => {
   render(<ImportExport {...props({ open: false })} />);
   expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
 });
+
+it('pairs the export actions with icons while keeping their names', () => {
+  render(<ImportExport {...props()} />);
+
+  for (const name of ['Plain JSON', 'Encrypted JSON', 'Export .ics']) {
+    const button = screen.getByRole('button', { name });
+    expect(button.querySelector('svg')).not.toBeNull();
+    expect(button).toHaveTextContent(name);
+  }
+});
+
+it('offers one dismiss control: the header close, not a footer Done', () => {
+  render(<ImportExport {...props()} />);
+
+  expect(screen.getByRole('button', { name: 'Close' })).toBeInTheDocument();
+  expect(screen.queryByRole('button', { name: 'Done' })).not.toBeInTheDocument();
+});

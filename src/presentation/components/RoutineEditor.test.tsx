@@ -90,11 +90,17 @@ it('deletes only after the destructive confirmation', async () => {
   const onClose = vi.fn();
   render(<RoutineEditor {...props({ routine, onDelete, onClose })} />);
 
-  await userEvent.click(screen.getByRole('button', { name: 'Delete' }));
+  const remove = screen.getByRole('button', { name: 'Delete' });
+  expect(remove.querySelector('svg')).not.toBeNull();
+  expect(remove).toHaveTextContent('Delete');
+  await userEvent.click(remove);
   expect(screen.getByRole('dialog', { name: 'Delete routine?' })).toBeInTheDocument();
   expect(onDelete).not.toHaveBeenCalled();
 
-  await userEvent.click(screen.getByRole('button', { name: 'Delete routine' }));
+  const confirm = screen.getByRole('button', { name: 'Delete routine' });
+  expect(confirm.querySelector('svg')).not.toBeNull();
+  expect(confirm).toHaveTextContent('Delete routine');
+  await userEvent.click(confirm);
   expect(onDelete).toHaveBeenCalledWith('r1');
   expect(onClose).toHaveBeenCalled();
 });

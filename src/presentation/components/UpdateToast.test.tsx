@@ -66,3 +66,11 @@ it('stays hidden behind an open sheet', async () => {
   });
   await waitFor(() => expect(screen.queryByText('New version ready.')).not.toBeInTheDocument());
 });
+
+it('pairs Reload with an icon but keeps the word', () => {
+  render(<UpdateToast />);
+
+  const reload = screen.getByRole('button', { name: 'Reload' });
+  expect(reload.querySelector('svg')).not.toBeNull();
+  expect(reload).toHaveTextContent('Reload');
+});

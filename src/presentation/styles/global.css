@@ -13,6 +13,7 @@ body,
 html {
   background: var(--tempo-color-bg);
   -webkit-text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
 }
 
 body {
@@ -35,9 +36,20 @@ textarea {
   color: inherit;
 }
 
+button,
+a[href] {
+  touch-action: manipulation;
+}
+
 button {
   min-width: var(--tempo-hit-target);
   min-height: var(--tempo-hit-target);
+}
+
+/* The native tap flash is replaced with one quiet pressed state. */
+button:active:not(:disabled),
+a[href]:active {
+  opacity: 0.8;
 }
 
 :focus-visible {

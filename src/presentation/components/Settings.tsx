@@ -2,13 +2,14 @@ import { useState } from 'react';
 import type { Routine } from '../../domain/entities/routine';
 import type { Settings as SettingsModel } from '../../domain/entities/settings';
 import { formatBackupDate, formatStorageUsage, type StorageSummary } from '../utils/format-storage';
+import { Icon } from './Icon';
 import { Sheet } from './Sheet';
 import styles from './Sheet.module.css';
 
 const THEME_OPTIONS = [
-  { value: 'system', label: 'System' },
-  { value: 'dark', label: 'Dark' },
-  { value: 'light', label: 'Light' },
+  { value: 'system', label: 'System', icon: 'monitor' },
+  { value: 'dark', label: 'Dark', icon: 'moon' },
+  { value: 'light', label: 'Light', icon: 'sun' },
 ] as const;
 const TIME_OPTIONS = [
   { value: 'system', label: 'System' },
@@ -109,16 +110,7 @@ export function Settings({
   };
 
   return (
-    <Sheet
-      open={open}
-      title="Settings"
-      onClose={onClose}
-      footer={
-        <button type="button" className={styles.primary} onClick={onClose}>
-          Done
-        </button>
-      }
-    >
+    <Sheet open={open} title="Settings" onClose={onClose}>
       {error ? (
         <p className={styles.error} role="alert">
           {error}
@@ -144,6 +136,7 @@ export function Settings({
                 update({ theme: option.value });
               }}
             >
+              <Icon name={option.icon} size={16} />
               {option.label}
             </button>
           ))}
@@ -220,8 +213,14 @@ export function Settings({
             <div key={routine.id} className={styles.listItem}>
               <div className={styles.listItemRow}>
                 <strong>{routine.title}</strong>
-                <button type="button" className={styles.quiet} onClick={() => onEditRoutine(routine)}>
-                  Edit {routine.title}
+                <button
+                  type="button"
+                  className={styles.quiet}
+                  onClick={() => onEditRoutine(routine)}
+                  aria-label={`Edit ${routine.title}`}
+                  title={`Edit ${routine.title}`}
+                >
+                  <Icon name="pencil" size={18} />
                 </button>
               </div>
               <span className={styles.hint}>{daysLabel(routine)}</span>
@@ -249,9 +248,11 @@ export function Settings({
         <p className={styles.hint}>Last backup: {formatBackupDate(lastBackupAt)}</p>
         <div className={styles.actions}>
           <button type="button" className={styles.button} onClick={onOpenData}>
+            <Icon name="database" size={18} />
             Data and backup
           </button>
           <button type="button" className={styles.quiet} onClick={exportIcs}>
+            <Icon name="calendar-up" size={18} />
             Export .ics
           </button>
         </div>

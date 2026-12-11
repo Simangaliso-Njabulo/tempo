@@ -55,6 +55,7 @@
 
 .title {
   display: block;
+  font-size: var(--tempo-font-size-callout);
   font-weight: var(--tempo-font-weight-semibold);
   line-height: 1.25;
   overflow: hidden;
