@@ -140,19 +140,23 @@ it('shows a plain error when a setting cannot be saved', async () => {
   expect(await screen.findByRole('alert')).toHaveTextContent('That setting could not be saved.');
 });
 
-it('pairs the settings actions with icons while keeping their names', () => {
+it('keeps appearance choices typographic and pairs data actions with icons', () => {
   render(<Settings {...props()} />);
 
-  for (const name of ['Dark', 'Light', 'Data and backup', 'Export .ics']) {
+  for (const name of ['Dark', 'Light']) {
+    const button = screen.getByRole('button', { name });
+    expect(button.querySelector('svg')).toBeNull();
+    expect(button).toHaveTextContent(name);
+  }
+  for (const button of screen.getAllByRole('button', { name: 'System' })) {
+    expect(button.querySelector('svg')).toBeNull();
+  }
+
+  for (const name of ['Data and backup', 'Export .ics']) {
     const button = screen.getByRole('button', { name });
     expect(button.querySelector('svg')).not.toBeNull();
     expect(button).toHaveTextContent(name);
   }
-
-  // Both theme and time format have a "System" segment; only the theme is iconed.
-  const system = screen.getAllByRole('button', { name: 'System' });
-  expect(system[0]?.querySelector('svg')).not.toBeNull();
-  expect(system[1]?.querySelector('svg')).toBeNull();
 
   const edit = screen.getByRole('button', { name: 'Edit Morning walk' });
   expect(edit.querySelector('svg')).not.toBeNull();

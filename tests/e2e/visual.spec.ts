@@ -66,6 +66,17 @@ test.describe('visual @visual', () => {
       await expect(page).toHaveScreenshot(`add-sheet-${theme}.png`);
     });
 
+    test(`settings selectors ${theme}`, async ({ page }) => {
+      await page.setViewportSize({ width: 393, height: 844 });
+      await page.emulateMedia({ colorScheme: theme, reducedMotion: 'reduce' });
+      await page.clock.install({ time: new Date('2026-10-25T08:30:00') });
+      await page.goto('/');
+      await page.getByRole('button', { name: 'Settings' }).click();
+      await expect(page.getByRole('dialog')).toBeVisible();
+      await page.evaluate(() => document.fonts.ready);
+      await expect(page).toHaveScreenshot(`settings-${theme}.png`);
+    });
+
     test(`reflow preview ${theme}`, async ({ page }) => {
       await page.setViewportSize({ width: 393, height: 844 });
       await page.emulateMedia({ colorScheme: theme, reducedMotion: 'reduce' });

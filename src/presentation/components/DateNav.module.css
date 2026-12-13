@@ -13,8 +13,8 @@
   min-height: var(--tempo-hit-target);
   min-width: var(--tempo-hit-target);
   padding: 0 var(--tempo-space-3);
-  border: 1px solid var(--tempo-color-line);
-  border-radius: var(--tempo-radius-md);
+  border: 0;
+  border-radius: 50%;
   background: transparent;
   color: var(--tempo-color-text-secondary);
   font-size: var(--tempo-font-size-callout);
@@ -36,7 +36,13 @@
 .step:focus-visible,
 .today:focus-visible {
   color: var(--tempo-color-text-primary);
-  border-color: var(--tempo-color-accent-brand);
+  background: var(--tempo-color-surface-2);
+}
+
+.step:focus-visible,
+.today:focus-visible {
+  outline: 2px solid var(--tempo-color-focus);
+  outline-offset: 2px;
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -68,11 +74,19 @@
 .input {
   width: 100%;
   min-height: var(--tempo-hit-target);
-  padding: 0 var(--tempo-space-3);
-  border: 1px solid var(--tempo-color-line);
-  border-radius: var(--tempo-radius-md);
-  background: var(--tempo-color-surface-1);
+  padding: 0 var(--tempo-space-1);
+  border: 0;
+  border-radius: 0;
+  background: transparent;
   color: var(--tempo-color-text-primary);
-  font-size: var(--tempo-font-size-body);
+  font-size: var(--tempo-font-size-callout);
+  font-weight: var(--tempo-font-weight-medium);
+  text-align: center;
   font-variant-numeric: tabular-nums;
+}
+
+.input:focus-visible {
+  outline: 2px solid var(--tempo-color-focus);
+  outline-offset: 2px;
+  border-radius: var(--tempo-radius-sm);
 }
