@@ -11,5 +11,5 @@ it('renders the timeline, tray, and day navigation', async () => {
   expect(screen.getByRole('button', { name: 'Settings' })).toBeInTheDocument();
 
   // Let the live query open the database before the test unmounts.
-  expect(await screen.findByText(/Nothing waiting/)).toBeInTheDocument();
+  expect(await screen.findByText(/Inbox is clear/)).toBeInTheDocument();
 });

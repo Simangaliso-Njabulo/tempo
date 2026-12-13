@@ -112,18 +112,43 @@
 .item {
   display: flex;
   align-items: center;
-  gap: var(--tempo-space-1);
+  gap: var(--tempo-space-2);
 }
 
 .chip {
   flex: 1;
+  min-width: 0;
   min-height: var(--tempo-hit-target);
   text-align: left;
   border: 1px solid var(--tempo-color-line);
   border-radius: var(--tempo-radius-md);
   background: var(--tempo-color-surface-2);
   padding: var(--tempo-space-1) var(--tempo-space-2);
+  touch-action: pan-y;
+}
+
+.dragGrip {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--tempo-hit-target);
+  min-height: var(--tempo-hit-target);
+  color: var(--tempo-color-text-tertiary);
+  cursor: grab;
   touch-action: none;
+}
+
+.dragGrip::before {
+  width: 12px;
+  height: 18px;
+  background-image: radial-gradient(circle, currentColor 1px, transparent 1.5px);
+  background-size: 6px 6px;
+  content: '';
+}
+
+.dragGrip:active {
+  cursor: grabbing;
 }
 
 .chipTitle {

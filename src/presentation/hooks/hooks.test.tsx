@@ -1,7 +1,32 @@
 import { act, renderHook } from '@testing-library/react';
+import { defaultSettings } from '../../domain/entities/settings';
 import { useInstall } from './use-install';
 import { useNow } from './use-now';
+import { useTheme } from './use-theme';
 import { useUndo } from './use-undo';
+
+it.each([
+  ['dark', '#05070c'],
+  ['light', '#f5f6fa'],
+] as const)('updates both browser theme colors for %s mode', (theme, color) => {
+  const darkMeta = document.createElement('meta');
+  darkMeta.name = 'theme-color';
+  darkMeta.media = '(prefers-color-scheme: dark)';
+  const lightMeta = document.createElement('meta');
+  lightMeta.name = 'theme-color';
+  lightMeta.media = '(prefers-color-scheme: light)';
+  document.head.append(darkMeta, lightMeta);
+
+  const { unmount } = renderHook(() => useTheme({ ...defaultSettings(0), theme }));
+  expect(darkMeta.content).toBe(color);
+  expect(lightMeta.content).toBe(color);
+  expect(document.documentElement.dataset.theme).toBe(theme);
+
+  unmount();
+  darkMeta.remove();
+  lightMeta.remove();
+  delete document.documentElement.dataset.theme;
+});
 
 it('ticks the clock while the page is visible', async () => {
   vi.useFakeTimers();

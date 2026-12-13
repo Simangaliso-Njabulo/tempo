@@ -43,8 +43,6 @@
 }
 
 .tray {
-  position: sticky;
-  bottom: 0;
   z-index: var(--tempo-z-tray);
   padding-bottom: env(safe-area-inset-bottom);
   background: var(--tempo-color-surface-1);

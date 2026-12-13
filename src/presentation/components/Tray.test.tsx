@@ -56,7 +56,7 @@ it('adds a brain-dump task and shows carried-over work', async () => {
 it('keeps the empty message out of the list role', () => {
   render(<Tray {...props({ tasks: [] })} />);
 
-  expect(screen.getByText('Nothing waiting. Add a thought above.')).toBeInTheDocument();
+  expect(screen.getByText('Inbox is clear. A blank day is allowed.')).toBeInTheDocument();
   expect(screen.queryByRole('list', { name: 'Tasks to place' })).not.toBeInTheDocument();
 });
 
@@ -96,27 +96,28 @@ it('places a task and expands routines with place and skip actions', async () =>
   expect(onSkipRoutine).toHaveBeenCalledWith(routine);
 });
 
-it('opens the task editor on a tap but not after a drag', () => {
+it('keeps task body taps separate from dragging', async () => {
   const onOpenTask = vi.fn();
-  render(<Tray {...props({ onOpenTask })} />);
+  const onStartDrag = vi.fn();
+  render(<Tray {...props({ onOpenTask, onStartDrag })} />);
   const chip = screen.getByRole('button', { name: /^Carried/ });
 
   fireEvent.pointerDown(chip, { clientX: 10, clientY: 100 });
   fireEvent.pointerMove(window, { clientX: 10, clientY: 120 });
   fireEvent.pointerUp(window, { clientX: 10, clientY: 120 });
-  fireEvent.click(chip);
-  expect(onOpenTask).not.toHaveBeenCalled();
+  await userEvent.click(chip);
+  expect(onOpenTask).toHaveBeenCalledWith(carried);
+  expect(onStartDrag).not.toHaveBeenCalled();
 });
 
-it('opens the task editor on a tap that does not move', () => {
-  const onOpenTask = vi.fn();
-  render(<Tray {...props({ onOpenTask })} />);
-  const chip = screen.getByRole('button', { name: /^Carried/ });
+it('starts dragging from the dedicated visible grip', () => {
+  const onStartDrag = vi.fn();
+  const { container } = render(<Tray {...props({ onStartDrag })} />);
+  const grip = container.querySelector('[data-drag-grip]');
+  if (!grip) throw new Error('Task drag grip is missing');
 
-  fireEvent.pointerDown(chip, { clientX: 10, clientY: 100 });
-  fireEvent.pointerUp(window, { clientX: 10, clientY: 100 });
-  fireEvent.click(chip);
-  expect(onOpenTask).toHaveBeenCalledWith(carried);
+  fireEvent.pointerDown(grip, { pointerId: 1, clientX: 10, clientY: 100 });
+  expect(onStartDrag).toHaveBeenCalledWith(expect.anything(), carried);
 });
 
 it('commits a tray drag only after the pointer moves past the threshold', () => {
