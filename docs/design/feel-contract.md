@@ -184,6 +184,7 @@ Rules:
 
 - Base radius: `8`, `12`, `16`, `22`, `999`.
 - Blocks: 16. Sheets: 24 top corners. Buttons: 14. Pills: full.
+- Use outlines for fields and actions when they clarify boundaries. Utility navigation may stay borderless at rest, and single-choice Settings controls use one quiet accent underline for selection instead of a border around every option. Keep hover and focus feedback visible and preserve 44×44 pt targets.
 - Dark: elevation by lightness and a 1 px inner highlight; no heavy shadows.
 - Light: white surface with a soft two-layer shadow:
   - `0 1px 2px rgb(11 15 26 / 0.06)`

@@ -337,3 +337,108 @@ fieldset.section {
   clip: rect(0 0 0 0);
   white-space: nowrap;
 }
+
+/* Settings uses a lighter selector and action treatment than form sheets. */
+.settingSegmented {
+  gap: var(--tempo-space-2);
+  border-bottom: 1px solid var(--tempo-color-line);
+}
+
+.settingSegment {
+  position: relative;
+  min-height: 48px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--tempo-color-text-secondary);
+  padding: 0 var(--tempo-space-1);
+  font-weight: var(--tempo-font-weight-medium);
+}
+
+.settingSegment:hover {
+  color: var(--tempo-color-text-primary);
+}
+
+.settingSegment:focus-visible,
+.settingTextAction:focus-visible,
+.settingIconAction:focus-visible,
+.settingRowAction:focus-visible {
+  outline: 2px solid var(--tempo-color-focus);
+  outline-offset: 2px;
+}
+
+.settingSegmentSelected {
+  border: 0;
+  background: transparent;
+  color: var(--tempo-color-text-primary);
+  font-weight: var(--tempo-font-weight-semibold);
+}
+
+.settingSegmentSelected::after {
+  position: absolute;
+  right: 14%;
+  bottom: -1px;
+  left: 14%;
+  height: 2px;
+  background: var(--tempo-color-accent-text);
+  content: '';
+}
+
+.settingTextAction {
+  min-height: var(--tempo-hit-target);
+  border: 0;
+  border-radius: var(--tempo-radius-sm);
+  background: transparent;
+  color: var(--tempo-color-accent-text);
+}
+
+.settingTextAction:hover,
+.settingIconAction:hover,
+.settingRowAction:hover {
+  background: var(--tempo-color-surface-2);
+}
+
+.settingIconAction {
+  min-width: var(--tempo-hit-target);
+  min-height: var(--tempo-hit-target);
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--tempo-color-text-secondary);
+  padding: 0;
+}
+
+.settingActions {
+  display: grid;
+  gap: 0;
+}
+
+.settingRowAction {
+  display: flex;
+  width: 100%;
+  min-height: 48px;
+  justify-content: flex-start;
+  border: 0;
+  border-bottom: 1px solid var(--tempo-color-line);
+  border-radius: 0;
+  background: transparent;
+  color: var(--tempo-color-text-secondary);
+  padding: 0 var(--tempo-space-1);
+  text-align: left;
+  text-decoration: none;
+}
+
+.settingRowAction > :last-child {
+  margin-left: auto;
+  color: var(--tempo-color-text-tertiary);
+}
+
+@media (max-width: 360px) {
+  .settingSegmented {
+    gap: 0;
+  }
+
+  .settingSegment {
+    padding-inline: 2px;
+  }
+}

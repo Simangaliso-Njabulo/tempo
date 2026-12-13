@@ -7,9 +7,9 @@ import { Sheet } from './Sheet';
 import styles from './Sheet.module.css';
 
 const THEME_OPTIONS = [
-  { value: 'system', label: 'System', icon: 'monitor' },
-  { value: 'dark', label: 'Dark', icon: 'moon' },
-  { value: 'light', label: 'Light', icon: 'sun' },
+  { value: 'system', label: 'System' },
+  { value: 'dark', label: 'Dark' },
+  { value: 'light', label: 'Light' },
 ] as const;
 const TIME_OPTIONS = [
   { value: 'system', label: 'System' },
@@ -124,19 +124,18 @@ export function Settings({
 
       <fieldset className={styles.section}>
         <legend className={styles.sectionTitle}>Theme</legend>
-        <div className={styles.segmented}>
+        <div className={`${styles.segmented} ${styles.settingSegmented}`}>
           {THEME_OPTIONS.map((option) => (
             <button
               key={option.value}
               type="button"
-              className={`${styles.segment} ${settings.theme === option.value ? styles.segmentSelected : ''}`}
+              className={`${styles.segment} ${styles.settingSegment} ${settings.theme === option.value ? styles.settingSegmentSelected : ''}`}
               aria-pressed={settings.theme === option.value}
               onClick={() => {
                 applyThemePreview(option.value);
                 update({ theme: option.value });
               }}
             >
-              <Icon name={option.icon} size={16} />
               {option.label}
             </button>
           ))}
@@ -145,12 +144,12 @@ export function Settings({
 
       <fieldset className={styles.section}>
         <legend className={styles.sectionTitle}>Time format</legend>
-        <div className={styles.segmented}>
+        <div className={`${styles.segmented} ${styles.settingSegmented}`}>
           {TIME_OPTIONS.map((option) => (
             <button
               key={option.value}
               type="button"
-              className={`${styles.segment} ${settings.timeFormat === option.value ? styles.segmentSelected : ''}`}
+              className={`${styles.segment} ${styles.settingSegment} ${settings.timeFormat === option.value ? styles.settingSegmentSelected : ''}`}
               aria-pressed={settings.timeFormat === option.value}
               onClick={() => update({ timeFormat: option.value })}
             >
@@ -203,7 +202,8 @@ export function Settings({
       <section className={styles.section}>
         <div className={styles.listItemRow}>
           <h3 className={styles.sectionTitle}>Routines</h3>
-          <button type="button" className={styles.quiet} onClick={onAddRoutine}>
+          <button type="button" className={`${styles.quiet} ${styles.settingTextAction}`} onClick={onAddRoutine}>
+            <Icon name="plus" size={16} />
             Add routine
           </button>
         </div>
@@ -215,7 +215,7 @@ export function Settings({
                 <strong>{routine.title}</strong>
                 <button
                   type="button"
-                  className={styles.quiet}
+                  className={`${styles.quiet} ${styles.settingIconAction}`}
                   onClick={() => onEditRoutine(routine)}
                   aria-label={`Edit ${routine.title}`}
                   title={`Edit ${routine.title}`}
@@ -246,14 +246,16 @@ export function Settings({
         </p>
         <p className={styles.hint}>{formatStorageUsage(storage)}</p>
         <p className={styles.hint}>Last backup: {formatBackupDate(lastBackupAt)}</p>
-        <div className={styles.actions}>
-          <button type="button" className={styles.button} onClick={onOpenData}>
+        <div className={`${styles.actions} ${styles.settingActions}`}>
+          <button type="button" className={`${styles.button} ${styles.settingRowAction}`} onClick={onOpenData}>
             <Icon name="database" size={18} />
             Data and backup
+            <Icon name="chevron-right" size={18} />
           </button>
-          <button type="button" className={styles.quiet} onClick={exportIcs}>
+          <button type="button" className={`${styles.quiet} ${styles.settingRowAction}`} onClick={exportIcs}>
             <Icon name="calendar-up" size={18} />
             Export .ics
+            <Icon name="chevron-right" size={18} />
           </button>
         </div>
       </section>
@@ -286,22 +288,24 @@ export function Settings({
           * those licences must travel with the build. Both files are checked by
           * `npm run security:licenses`, so this list cannot drift.
           */}
-        <div className={styles.actions}>
+        <div className={`${styles.actions} ${styles.settingActions}`}>
           <a
-            className={styles.link}
+            className={`${styles.link} ${styles.settingRowAction}`}
             href={`${import.meta.env.BASE_URL}licenses/THIRD-PARTY-NOTICES.txt`}
             target="_blank"
             rel="noreferrer"
           >
             Third-party notices
+            <Icon name="chevron-right" size={18} />
           </a>
           <a
-            className={styles.link}
+            className={`${styles.link} ${styles.settingRowAction}`}
             href={`${import.meta.env.BASE_URL}licenses/geist-OFL.txt`}
             target="_blank"
             rel="noreferrer"
           >
             Geist Sans licence
+            <Icon name="chevron-right" size={18} />
           </a>
         </div>
       </section>
