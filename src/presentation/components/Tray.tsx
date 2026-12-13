@@ -16,8 +16,6 @@ import { formatDuration, formatTime, type TimeFormat } from '../utils/format-tim
 import { Icon } from './Icon';
 import styles from './Tray.module.css';
 
-const DRAG_THRESHOLD = 8;
-
 export function Tray({
   date,
   tasks,
@@ -55,7 +53,6 @@ export function Tray({
   const [title, setTitle] = useState('');
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState('');
-  const press = useRef<{ x: number; y: number; moved: boolean } | null>(null);
   const rootRef = useRef<HTMLElement | null>(null);
 
   /*
@@ -90,32 +87,6 @@ export function Tray({
     [routines, date, exceptions, blocks],
   );
 
-  // A tap opens the task, but a drag must not. The drag hook adds its own
-  // window listeners; this guard only remembers whether the press moved far
-  // enough to be a drag, then clears after the click has been dispatched.
-  useEffect(() => {
-    const move = (event: PointerEvent) => {
-      const current = press.current;
-      if (!current) return;
-      if (Math.hypot(event.clientX - current.x, event.clientY - current.y) > DRAG_THRESHOLD) {
-        current.moved = true;
-      }
-    };
-    const end = () => {
-      window.setTimeout(() => {
-        press.current = null;
-      }, 0);
-    };
-    window.addEventListener('pointermove', move);
-    window.addEventListener('pointerup', end);
-    window.addEventListener('pointercancel', end);
-    return () => {
-      window.removeEventListener('pointermove', move);
-      window.removeEventListener('pointerup', end);
-      window.removeEventListener('pointercancel', end);
-    };
-  }, []);
-
   const submit = async (event: FormEvent) => {
     event.preventDefault();
     if (!title.trim() || submitting) return;
@@ -131,14 +102,9 @@ export function Tray({
     }
   };
 
-  const startPress = (event: ReactPointerEvent, task: Task) => {
-    press.current = { x: event.clientX, y: event.clientY, moved: false };
+  const startDrag = (event: ReactPointerEvent, task: Task) => {
+    if (event.nativeEvent.isTrusted) event.currentTarget.setPointerCapture(event.pointerId);
     onStartDrag(event, task);
-  };
-
-  const openTask = (task: Task) => {
-    if (press.current?.moved) return;
-    onOpenTask(task);
   };
 
   return (
@@ -196,7 +162,7 @@ export function Tray({
       ) : null}
 
       {inbox.length === 0 ? (
-        <p className={styles.empty}>Nothing waiting. Add a thought above.</p>
+        <p className={styles.empty}>Inbox is clear. A blank day is allowed.</p>
       ) : (
         <div className={styles.list} role="list" aria-label="Tasks to place">
           {inbox.map((task) => (
@@ -204,8 +170,7 @@ export function Tray({
               <button
                 type="button"
                 className={styles.chip}
-                onPointerDown={(event) => startPress(event, task)}
-                onClick={() => openTask(task)}
+                onClick={() => onOpenTask(task)}
               >
                 <span className={styles.chipTitle}>{task.title}</span>
                 {task.carriedFrom ? (
@@ -215,6 +180,12 @@ export function Tray({
                   </span>
                 ) : null}
               </button>
+              <span
+                className={styles.dragGrip}
+                aria-hidden="true"
+                data-drag-grip
+                onPointerDown={(event) => startDrag(event, task)}
+              />
               <button
                 type="button"
                 className={styles.place}

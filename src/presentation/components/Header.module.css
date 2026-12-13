@@ -50,10 +50,16 @@
     color var(--tempo-motion-fast) var(--tempo-motion-ease);
 }
 
-.action:hover,
 .action:focus-visible {
   background: var(--tempo-color-surface-2);
   color: var(--tempo-color-text-primary);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .action:hover {
+    background: var(--tempo-color-surface-2);
+    color: var(--tempo-color-text-primary);
+  }
 }
 
 .action:active {

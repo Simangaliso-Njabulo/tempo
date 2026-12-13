@@ -23,24 +23,23 @@
 
 [data-theme='light'] {
   color-scheme: light;
-  --tempo-color-bg: #f8f7f4;
+  --tempo-color-bg: #f5f6fa;
   --tempo-color-surface-1: #ffffff;
-  --tempo-color-surface-2: #f1efea;
-  --tempo-color-line: #e4e0d8;
-  --tempo-color-text-primary: #171a21;
-  --tempo-color-text-secondary: #4f5563;
-  /* 4.9:1 on the page background and 5.2:1 on white, so 13 px labels pass AA. */
-  --tempo-color-text-tertiary: #666c7a;
-  --tempo-color-accent-brand: #6746ea;
-  --tempo-color-accent-text: #5a38d6;
-  --tempo-color-accent-fill: #6746ea;
-  --tempo-color-routine: #3f5f9e;
-  --tempo-color-break: #1f7a64;
-  --tempo-color-carry: #9a5a12;
-  --tempo-color-success: #166b43;
-  --tempo-color-danger: #b4232b;
-  --tempo-color-focus: #5a38d6;
-  --tempo-shadow-float: 0 18px 48px rgb(31 35 48 / 18%);
+  --tempo-color-surface-2: #fbfbfd;
+  --tempo-color-line: #dfe3ec;
+  --tempo-color-text-primary: #0b0f1a;
+  --tempo-color-text-secondary: #4a5368;
+  --tempo-color-text-tertiary: #5f6a80;
+  --tempo-color-accent-brand: #5b3fe0;
+  --tempo-color-accent-text: #5b3fe0;
+  --tempo-color-accent-fill: #5b3fe0;
+  --tempo-color-routine: #2f5a9e;
+  --tempo-color-break: #2f7d68;
+  --tempo-color-carry: #9a5a00;
+  --tempo-color-success: #1f7a4d;
+  --tempo-color-danger: #b42318;
+  --tempo-color-focus: #5b3fe0;
+  --tempo-shadow-float: 0 1px 2px rgb(11 15 26 / 6%), 0 8px 24px rgb(11 15 26 / 6%);
   --tempo-overlay: rgb(24 27 35 / 36%);
 }
 

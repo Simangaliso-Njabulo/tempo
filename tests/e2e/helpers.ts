@@ -29,7 +29,10 @@ export async function addTask(page: Page, title: string) {
  * aiming at 09:00 would land outside the viewport on a phone.
  */
 export async function dragToTimeline(page: Page, sourceName: string, startMinute: number) {
-  const source = page.getByRole('button', { name: sourceName, exact: true });
+  const taskRow = page
+    .getByRole('listitem')
+    .filter({ has: page.getByRole('button', { name: sourceName, exact: true }) });
+  const source = taskRow.locator('[data-drag-grip]');
   const box = await source.boundingBox();
   if (!box) throw new Error('Drag source has no box');
 

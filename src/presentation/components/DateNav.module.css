@@ -33,12 +33,18 @@
   opacity: 0.35;
 }
 
-.step:not(:disabled):hover,
-.today:hover,
 .step:focus-visible,
 .today:focus-visible {
   color: var(--tempo-color-text-primary);
   border-color: var(--tempo-color-accent-brand);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .step:not(:disabled):hover,
+  .today:hover {
+    color: var(--tempo-color-text-primary);
+    border-color: var(--tempo-color-accent-brand);
+  }
 }
 
 .field {
